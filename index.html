@@ -85,6 +85,39 @@ details.mais summary { cursor: pointer; font-size: 0.9rem; color: var(--marinho)
 .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 0.9rem; }
 .vazio { background: var(--ficha); border: 1px dashed var(--linha); border-radius: 10px; padding: 24px; text-align: center; color: var(--tinta-2); }
 footer { color: var(--tinta-2); font-size: 0.85rem; }
+.esq { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.vistas { display: inline-flex; border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; }
+.vistas button { background: var(--ficha); color: var(--tinta-2); border: 0; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+.vistas button[aria-pressed="true"] { background: var(--marinho); color: var(--sobre-marinho); }
+.cidade-sel { display: inline-flex; align-items: center; gap: 6px; background: var(--marinho-claro); border: 1px solid var(--marinho); border-radius: 999px; padding: 2px 4px 2px 12px; font-size: 0.9rem; font-weight: 600; }
+.cidade-sel button { background: none; border: 0; color: var(--tinta-2); font-size: 1rem; padding: 2px 6px; cursor: pointer; }
+.mapa { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 14px; align-items: start; }
+@media (max-width: 1000px) { .mapa { grid-template-columns: minmax(0, 1fr); } }
+.quadro { position: relative; background: var(--ficha); border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; }
+.quadro svg { display: block; width: 100%; height: auto; touch-action: none; cursor: grab; user-select: none; }
+.quadro path { stroke: var(--linha); stroke-width: 0.5; vector-effect: non-scaling-stroke; fill: var(--papel); }
+.quadro path.b1, .legenda .lg1 { fill: color-mix(in srgb, var(--marinho) 25%, var(--ficha)); background: color-mix(in srgb, var(--marinho) 25%, var(--ficha)); }
+.quadro path.b2, .legenda .lg2 { fill: color-mix(in srgb, var(--marinho) 55%, var(--ficha)); background: color-mix(in srgb, var(--marinho) 55%, var(--ficha)); }
+.quadro path.b3, .legenda .lg3 { fill: var(--marinho); background: var(--marinho); }
+.legenda .lg0 { background: var(--papel); }
+.quadro path.sel { stroke: var(--ouro-forte); stroke-width: 2.5; } .quadro path:hover { stroke: var(--tinta); stroke-width: 1.5; }
+.quadro circle.raio { fill: none; stroke: var(--ouro); stroke-width: 1.4; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; pointer-events: none; }
+.quadro circle.casa { fill: var(--ouro-forte); stroke: var(--ficha); stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: none; }
+.quadro text.casa-t { font: 700 12px var(--f-texto); fill: var(--tinta); paint-order: stroke; stroke: var(--ficha); stroke-width: 3px; pointer-events: none; }
+.zoom { position: absolute; top: 10px; left: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.zoom button { background: var(--ficha); color: var(--tinta); border: 1px solid var(--linha); border-radius: 6px; padding: 4px 10px; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 12px; border-top: 1px solid var(--linha); font-size: 0.8rem; color: var(--tinta-2); }
+.legenda i { display: inline-block; width: 14px; height: 10px; border: 1px solid var(--linha); border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+.legenda .lgr { border: 1px dashed var(--ouro); background: transparent; }
+.dica { position: absolute; pointer-events: none; background: var(--tinta); color: var(--papel); border-radius: 6px; padding: 6px 9px; font-size: 0.82rem; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); }
+.mapa-lado { display: grid; gap: 12px; }
+.cartao { background: var(--ficha); border: 1px solid var(--linha); border-radius: 10px; padding: 12px 14px; }
+.cartao h4 { margin: 0 0 6px; font: 600 0.98rem var(--f-display); }
+.cartao p { margin: 2px 0; font-size: 0.9rem; color: var(--tinta-2); } .cartao p b { color: var(--tinta); font-family: var(--f-num); font-weight: 500; }
+.cartao .ir { margin-top: 8px; background: var(--marinho); color: var(--sobre-marinho); border: 0; border-radius: 6px; padding: 6px 12px; font: inherit; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.ranking { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.ranking button { width: 100%; display: flex; justify-content: space-between; gap: 8px; background: none; border: 0; border-radius: 4px; padding: 3px 4px; color: var(--tinta); font: inherit; font-size: 0.9rem; text-align: left; cursor: pointer; }
+.ranking button:hover { background: var(--marinho-claro); } .ranking small { font-family: var(--f-num); color: var(--tinta-2); white-space: nowrap; }
 @media (max-width: 560px) { .ficha { grid-template-columns: minmax(0, 1fr); } .lado { text-align: left; } }
 </style>
 </head>
@@ -113,10 +146,23 @@ footer { color: var(--tinta-2); font-size: 0.85rem; }
     </aside>
     <main>
       <div class="barra">
-        <div class="conta" id="conta"></div>
+        <div class="esq">
+          <div class="vistas" role="group" aria-label="Visualização"><button type="button" id="v-lista" aria-pressed="true">Lista</button><button type="button" id="v-mapa" aria-pressed="false">Mapa</button></div>
+          <div class="conta" id="conta"></div>
+          <span class="cidade-sel" id="cidade-sel" hidden><span id="cidade-nome"></span><button type="button" id="cidade-x" aria-label="Tirar o filtro de cidade">✕</button></span>
+        </div>
         <label class="ordem">Ordenar <select id="ordem"><option value="enc">Prazo mais próximo</option><option value="valor">Maior valor</option><option value="km">Mais perto da capital</option></select></label>
       </div>
       <div class="lista" id="lista"></div>
+      <div class="mapa" id="mapa" hidden>
+        <div class="quadro" id="quadro">
+          <svg id="svg" role="img" aria-label="Mapa de São Paulo com as licitações de segurança por município"></svg>
+          <div class="zoom"><button type="button" data-z="grande">Grande SP</button><button type="button" data-z="raio">100 km</button><button type="button" data-z="tudo">Estado</button><button type="button" data-z="+" aria-label="Aproximar">+</button><button type="button" data-z="-" aria-label="Afastar">−</button></div>
+          <div class="dica" id="dica" hidden></div>
+          <div class="legenda" id="legenda"></div>
+        </div>
+        <div class="mapa-lado"><div class="cartao" id="info"></div><div class="cartao"><h4>Cidades com licitação</h4><ol class="ranking" id="ranking"></ol></div></div>
+      </div>
     </main>
   </div>
   <footer id="rodape"></footer>
@@ -147,7 +193,7 @@ function montarFiltros(segs) {
   chips('f-mod', { campo: 'mod', lista: mods }, mods);
   document.querySelectorAll('.filtros input, .filtros select').forEach(e => e.addEventListener('input', desenhar));
   $('ordem').addEventListener('input', desenhar);
-  $('limpar').addEventListener('click', () => { $('busca').value = ''; $('f-prazo').value = ''; $('f-me').value = ''; montarFiltros(segs); desenhar(); });
+  $('limpar').addEventListener('click', () => { cidadeSel = null; $('busca').value = ''; $('f-prazo').value = ''; $('f-me').value = ''; montarFiltros(segs); desenhar(); });
 }
 
 function filtrar() {
@@ -185,8 +231,72 @@ function ficha(o) {
   </article>`;
 }
 
+/* mapa (mesmo desenho do Radar SP; centro na capital) */
+const NS = 'http://www.w3.org/2000/svg';
+let MAPA = null, BASE = -1, vb = null, paths = [], porMun = new Map(), cidadeSel = null;
+const mi = o => o.map_local ?? o.map;
+function aplicarVB() {
+  const svg = $('svg'); svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' '));
+  // rótulo e ponto da capital com tamanho fixo na tela, qualquer que seja o zoom
+  const k = vb[2] / (svg.getBoundingClientRect().width || 800), t = svg.querySelector('text.casa-t'), c = svg.querySelector('circle.casa');
+  if (t && c) { t.style.fontSize = (13 * k) + 'px'; t.style.strokeWidth = (3 * k) + 'px'; c.setAttribute('r', 5 * k); t.setAttribute('x', +c.getAttribute('cx') + 8 * k); t.setAttribute('y', +c.getAttribute('cy') + 4 * k); }
+}
+function zoomEm(cx, cy, f) { const w = Math.min(MAPA.w, Math.max(20, vb[2] * f)), h = w * vb[3] / vb[2]; vb = [cx - (cx - vb[0]) * w / vb[2], cy - (cy - vb[1]) * h / vb[3], w, h]; aplicarVB(); }
+function centrarEm(i, w) { const [, , cx, cy] = MAPA.m[i]; const h = w * MAPA.vb[3] / MAPA.vb[2]; vb = [cx - w / 2, cy - h / 2, w, h]; aplicarVB(); }
+function ponto(svg, ev) { const r = svg.getBoundingClientRect(); return [vb[0] + (ev.clientX - r.left) / r.width * vb[2], vb[1] + (ev.clientY - r.top) / r.height * vb[3]]; }
+function montarMapa(raio) {
+  const svg = $('svg'); vb = MAPA.vb.slice();
+  paths = MAPA.m.map(([, d], i) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.dataset.i = i; svg.appendChild(p); return p; });
+  if (BASE >= 0) {
+    const [, , cx, cy] = MAPA.m[BASE];
+    const r = document.createElementNS(NS, 'circle'); r.setAttribute('class', 'raio'); r.setAttribute('cx', cx); r.setAttribute('cy', cy); r.setAttribute('r', raio / MAPA.km_por_unidade); svg.appendChild(r);
+    const c = document.createElementNS(NS, 'circle'); c.setAttribute('class', 'casa'); c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', 3); svg.appendChild(c);
+    const t = document.createElementNS(NS, 'text'); t.setAttribute('class', 'casa-t'); t.setAttribute('x', cx + 6); t.setAttribute('y', cy + 4); t.textContent = 'São Paulo'; svg.appendChild(t);
+    centrarEm(BASE, 2.5 * raio / MAPA.km_por_unidade);
+  } else aplicarVB();
+  $('legenda').innerHTML = `<span>Licitações por município (onde o serviço é prestado):</span><span><i class="lg1"></i>1</span><span><i class="lg2"></i>2 a 4</span><span><i class="lg3"></i>5 ou mais</span><span><i class="lg0"></i>nenhuma</span><span><i class="lgr"></i>${raio} km da capital</span>`;
+  $('info').innerHTML = '<h4>Escolha uma cidade</h4><p>Passe o mouse ou toque num município. As cores seguem os filtros.</p>';
+  let arr = null, moveu = false;
+  svg.addEventListener('wheel', ev => { ev.preventDefault(); const [x, y] = ponto(svg, ev); zoomEm(x, y, ev.deltaY > 0 ? 1.2 : 1 / 1.2); }, { passive: false });
+  svg.addEventListener('pointerdown', ev => { arr = [ev.clientX, ev.clientY, vb[0], vb[1]]; moveu = false; svg.setPointerCapture(ev.pointerId); });
+  svg.addEventListener('pointermove', ev => {
+    if (arr) { const r = svg.getBoundingClientRect(), dx = ev.clientX - arr[0], dy = ev.clientY - arr[1]; if (Math.abs(dx) + Math.abs(dy) > 4) moveu = true; if (moveu) { vb[0] = arr[2] - dx / r.width * vb[2]; vb[1] = arr[3] - dy / r.height * vb[3]; aplicarVB(); } return; }
+    const p = ev.target.closest('path'), dica = $('dica'); if (!p) { dica.hidden = true; return; }
+    const i = +p.dataset.i, n = porMun.has(i) ? porMun.get(i).length : 0, q = $('quadro').getBoundingClientRect();
+    dica.textContent = `${MAPA.m[i][0]}: ${n || 'nenhuma'}${n ? (n === 1 ? ' licitação' : ' licitações') : ''}`;
+    dica.style.left = ev.clientX - q.left + 'px'; dica.style.top = ev.clientY - q.top + 'px'; dica.hidden = false; if (n) mostrarInfo(i);
+  });
+  svg.addEventListener('pointerleave', () => { $('dica').hidden = true; });
+  svg.addEventListener('pointerup', ev => { if (!moveu) { const p = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('path'); if (p) { const i = +p.dataset.i; mostrarInfo(i); paths.forEach(x => x.classList.toggle('sel', +x.dataset.i === i)); } } arr = null; });
+  document.querySelectorAll('.zoom button').forEach(b => b.addEventListener('click', () => { const z = b.dataset.z; if (z === 'tudo') { vb = MAPA.vb.slice(); aplicarVB(); } else if (z === 'grande') centrarEm(BASE, 110); else if (z === 'raio') centrarEm(BASE, 2.5 * raio / MAPA.km_por_unidade); else zoomEm(vb[0] + vb[2] / 2, vb[1] + vb[3] / 2, z === '+' ? 1 / 1.4 : 1.4); }));
+  $('mapa').addEventListener('click', ev => { const b = ev.target.closest('[data-i]'); if (b && !b.closest('svg')) escolher(+b.dataset.i); });
+}
+function desenharMapa(base) {
+  if (!MAPA) return;
+  const g = new Map(); base.forEach(o => { const i = mi(o); if (i != null) { if (!g.has(i)) g.set(i, []); g.get(i).push(o); } }); porMun = g;
+  paths.forEach((p, i) => { const n = g.has(i) ? g.get(i).length : 0; p.setAttribute('class', (n ? 'b' + (n >= 5 ? 3 : n >= 2 ? 2 : 1) : '') + (i === cidadeSel ? ' sel' : '')); });
+  const kmDe = l => l[0].local ? l[0].km_local : l[0].km;
+  const top = [...g].sort((a, b) => b[1].length - a[1].length || kmDe(a[1]) - kmDe(b[1])).slice(0, 15);
+  $('ranking').innerHTML = top.length ? top.map(([i, l]) => `<li><button type="button" data-i="${i}">${esc(MAPA.m[i][0])} <small>${kmDe(l) ? kmDe(l) + ' km · ' : ''}${l.length}</small></button></li>`).join('') : '<li><small>Nenhuma com esses filtros.</small></li>';
+}
+function mostrarInfo(i) {
+  const l = porMun.get(i) || [], nome = esc(MAPA.m[i][0]) + '/SP';
+  if (!l.length) { $('info').innerHTML = `<h4>${nome}</h4><p>Nenhuma licitação com esses filtros.</p>`; return; }
+  const soma = l.reduce((s, o) => s + (o.valor || 0), 0) / 100, segs = [...new Set(l.map(o => o.seg))];
+  const km = l[0].local ? l[0].km_local : l[0].km;
+  $('info').innerHTML = `<h4>${nome}</h4><p><b>${l.length}</b> ${l.length === 1 ? 'licitação' : 'licitações'}</p><p>Valor somado: <b>${BRL0.format(soma)}</b></p>${km ? `<p>Da capital: <b>≈ ${km} km</b></p>` : ''}<p>${esc(segs.join(', '))}</p><button type="button" class="ir" data-i="${i}">Ver na lista</button>`;
+}
+function escolher(i) { cidadeSel = i; trocarVista('lista'); desenhar(); }
+function trocarVista(v) { $('v-lista').setAttribute('aria-pressed', v === 'lista'); $('v-mapa').setAttribute('aria-pressed', v === 'mapa'); $('lista').hidden = v !== 'lista'; $('mapa').hidden = v !== 'mapa'; if (v === 'mapa' && MAPA) aplicarVB(); }
+$('v-lista').addEventListener('click', () => trocarVista('lista'));
+$('v-mapa').addEventListener('click', () => trocarVista('mapa'));
+$('cidade-x').addEventListener('click', () => { cidadeSel = null; desenhar(); });
+
 function desenhar() {
-  const f = filtrar(), ord = $('ordem').value;
+  const base = filtrar(), ord = $('ordem').value;
+  const f = cidadeSel != null ? base.filter(o => mi(o) === cidadeSel) : base.slice();
+  $('cidade-sel').hidden = cidadeSel == null; if (cidadeSel != null && MAPA) $('cidade-nome').textContent = MAPA.m[cidadeSel][0] + '/SP';
+  desenharMapa(base);
   f.sort(ord === 'valor' ? (a, b) => (b.valor ?? -1) - (a.valor ?? -1) : ord === 'km' ? (a, b) => a.km - b.km || a.enc.localeCompare(b.enc) : (a, b) => a.enc.localeCompare(b.enc));
   const soma = f.reduce((s, o) => s + (o.valor || 0), 0) / 100;
   const semana = f.filter(o => dias(o.enc) <= 7).length;
@@ -199,7 +309,8 @@ function desenhar() {
   $('lista').innerHTML = f.length ? f.map(ficha).join('') : '<div class="vazio">Nenhuma licitação com esses filtros.</div>';
 }
 
-fetch('licitacoes.json?t=' + Date.now()).then(r => r.json()).then(j => {
+Promise.all([fetch('licitacoes.json?t=' + Date.now()).then(r => r.json()), fetch('mapa_sp.json').then(r => r.json()).catch(() => null)]).then(([j, mp]) => {
+  if (mp) { MAPA = mp; BASE = MAPA.m.findIndex(x => x[5] === '3550308'); montarMapa(j.raio_km || 100); } else $('v-mapa').hidden = true;
   DADOS = j.licitacoes.map(o => ({ ...o, _txt: norm([o.mun, o.orgao, o.unidade, o.objeto, o.seg, (o.itens || []).map(i => i.d).join(' ')].join(' ')) }));
   gerado = j.gerado_em;
   $('rodape').textContent = `Dados do PNCP de ${new Date(j.gerado_em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}. Só licitações com prazo de proposta aberto; o valor é o estimado pelo órgão (pode ser sigiloso). Confira sempre o edital no PNCP.`;
