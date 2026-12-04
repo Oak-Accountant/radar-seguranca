@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Radar Segurança SP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Mesmo layout do Radar SP e do Coffee Break: filtros à esquerda, fichas com prazo e valor, itens e documentos do PNCP. */
+:root {
+  --papel: #f5f4f1; --ficha: #ffffff; --tinta: #1b2a3d; --tinta-2: #5d6876; --linha: #dcd8d1;
+  --marinho: #1b2a3d; --marinho-claro: #e4e9f0; --sobre-marinho: #ffffff;
+  --ouro: #9a6b00; --ouro-forte: #f0b400;
+  --verde: #1f6b4a; --verde-claro: #e1f1e8; --ambar: #8a5a00; --ambar-claro: #fdf0d6;
+  --alerta: #a3401a; --alerta-claro: #fbe9e1;
+  --f-display: "Fraunces", Georgia, serif; --f-texto: "Source Sans 3", "Segoe UI", system-ui, sans-serif; --f-num: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --papel: #14120f; --ficha: #1e1b17; --tinta: #ece8e2; --tinta-2: #a59d92; --linha: #34302a;
+  --marinho: #a9c0dc; --marinho-claro: #232c37; --sobre-marinho: #111418; --ouro: #f0c45a;
+  --verde: #6cc79a; --verde-claro: #173327; --ambar: #f2b765; --ambar-claro: #3a2a12; --alerta: #f29a6e; --alerta-claro: #3b2117; color-scheme: dark; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 16px/1.45 var(--f-texto); padding: 20px max(16px, env(safe-area-inset-left, 0px)) 48px; }
+a { color: var(--marinho); }
+:focus-visible { outline: 2px solid var(--ouro-forte); outline-offset: 2px; }
+.casca { max-width: 1200px; margin: 0 auto; display: grid; gap: 20px; }
+header { display: grid; gap: 12px; }
+.marca { display: flex; align-items: center; gap: 12px; color: var(--tinta-2); font-size: 0.9rem; }
+.selo { width: 38px; height: 38px; border-radius: 6px; display: grid; place-items: center; background: #1b2a3d; color: var(--ouro-forte); font: 800 0.95rem var(--f-display); flex: none; }
+.marca b { color: var(--tinta); }
+h1 { font: 800 clamp(1.8rem, 4.4vw, 2.6rem)/1.05 var(--f-display); margin: 0; letter-spacing: -0.015em; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--ouro); }
+.sub { color: var(--tinta-2); max-width: 80ch; margin: 0; }
+.aviso { background: var(--ambar-claro); color: var(--tinta); border-radius: 8px; padding: 10px 14px; font-size: 0.92rem; max-width: 100ch; }
+.placar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .placar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.num { background: var(--ficha); border: 1px solid var(--linha); border-radius: 10px; padding: 10px 14px; min-width: 0; }
+.num span { display: block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tinta-2); }
+.num b { display: block; font: 600 1.35rem/1.2 var(--f-num); font-variant-numeric: tabular-nums; margin-top: 2px; }
+.num small { color: var(--tinta-2); font-size: 0.82rem; }
+.corpo { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .corpo { grid-template-columns: minmax(0, 1fr); } }
+main { min-width: 0; }
+.filtros { background: var(--ficha); border: 1px solid var(--linha); border-radius: 10px; padding: 16px; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; display: grid; gap: 14px; }
+@media (max-width: 860px) { .filtros { position: static; max-height: none; } }
+.filtros h2 { font: 600 1.05rem var(--f-display); margin: 0; }
+.campo { display: grid; gap: 5px; }
+.campo > label, .campo > .rot { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tinta-2); }
+input[type="search"], select { width: 100%; font: inherit; font-size: 0.95rem; color: var(--tinta); background: var(--papel); border: 1px solid var(--linha); border-radius: 6px; padding: 7px 9px; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips label { display: inline-flex; align-items: center; gap: 5px; font-size: 0.86rem; border: 1px solid var(--linha); border-radius: 999px; padding: 3px 10px; cursor: pointer; user-select: none; }
+.chips small { color: var(--tinta-2); font-family: var(--f-num); font-size: 0.72rem; }
+.chips input { accent-color: var(--marinho); margin: 0; }
+.chips label:has(input:checked) { background: var(--marinho-claro); border-color: var(--marinho); }
+.limpar { background: none; border: 1px solid var(--linha); color: var(--tinta-2); border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 0.88rem; cursor: pointer; justify-self: start; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.conta { font: 600 1.1rem var(--f-display); } .conta small { font: 400 0.9rem var(--f-texto); color: var(--tinta-2); }
+.ordem { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--tinta-2); } .ordem select { width: auto; }
+.lista { display: grid; gap: 10px; margin-top: 12px; }
+.ficha { background: var(--ficha); border: 1px solid var(--linha); border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 18px; }
+.ficha > div { min-width: 0; }
+.onde { font: 600 1.06rem/1.25 var(--f-texto); } .onde small { font-weight: 400; color: var(--tinta-2); font-size: 0.9rem; }
+.orgao { color: var(--tinta-2); font-size: 0.88rem; }
+.objeto { margin: 6px 0 0; font-size: 0.95rem; overflow-wrap: anywhere; }
+.etq { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.etq span { font-size: 0.78rem; border-radius: 4px; padding: 1px 7px; background: var(--papel); color: var(--tinta-2); border: 1px solid var(--linha); }
+.etq .seg { background: var(--marinho-claro); color: var(--tinta); border-color: transparent; font-weight: 700; }
+.etq .me { color: var(--verde); background: var(--verde-claro); border-color: transparent; font-weight: 700; }
+.etq .eq { color: var(--ambar); background: var(--ambar-claro); border-color: transparent; font-weight: 700; }
+.lado { text-align: right; display: grid; gap: 2px; align-content: start; }
+.valor { font: 600 1.12rem var(--f-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prazo { font-size: 0.88rem; color: var(--tinta-2); white-space: nowrap; }
+.prazo.perto { color: var(--alerta); font-weight: 700; }
+details.mais { grid-column: 1 / -1; border-top: 1px dashed var(--linha); padding-top: 8px; margin-top: 4px; }
+details.mais summary { cursor: pointer; font-size: 0.9rem; color: var(--marinho); font-weight: 600; }
+.tab-itens { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.86rem; }
+.tab-itens th, .tab-itens td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+.tab-itens td.n, .tab-itens th.n { text-align: right; font-family: var(--f-num); white-space: nowrap; }
+.docs { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 0.88rem; }
+.docs b { font-size: 0.72rem; background: var(--marinho-claro); border-radius: 3px; padding: 0 5px; margin-right: 4px; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 0.9rem; }
+.vazio { background: var(--ficha); border: 1px dashed var(--linha); border-radius: 10px; padding: 24px; text-align: center; color: var(--tinta-2); }
+footer { color: var(--tinta-2); font-size: 0.85rem; }
+@media (max-width: 560px) { .ficha { grid-template-columns: minmax(0, 1fr); } .lado { text-align: left; } }
+</style>
+</head>
+<body>
+<div class="casca">
+  <header>
+    <div class="marca"><div class="selo">DC</div><div><b>Duarte Carvalho Consultoria</b> · Radar de licitações</div></div>
+    <h1>Radar <em>Segurança</em> SP</h1>
+    <p class="sub">Licitações abertas de serviços de segurança na capital, na Grande SP e até 100 km da capital: vigilância patrimonial, portaria e controle de acesso, monitoramento e CFTV, brigada de incêndio, escolta e segurança de eventos. Dados públicos do PNCP.</p>
+    <p class="aviso">Antes de disputar, confira no edital: vigilância e escolta armada só podem ser prestadas por empresa autorizada pela Polícia Federal; os editais costumam pedir atestado de capacidade técnica, planilha de custos por posto pela convenção coletiva da categoria e, em alguns casos, visita técnica.</p>
+    <div class="placar" id="placar"></div>
+  </header>
+  <div class="corpo">
+    <aside class="filtros" aria-label="Filtros">
+      <h2>Filtros</h2>
+      <div class="campo"><label for="busca">Buscar</label><input type="search" id="busca" placeholder="Cidade, órgão ou palavra do objeto"></div>
+      <div class="campo"><span class="rot">Tipo de serviço</span><div class="chips" id="f-seg"></div></div>
+      <div class="campo"><span class="rot">Região</span><div class="chips" id="f-reg"></div></div>
+      <div class="campo"><span class="rot">O que se contrata</span><div class="chips" id="f-tipo"></div></div>
+      <div class="campo"><span class="rot">Modalidade</span><div class="chips" id="f-mod"></div></div>
+      <div class="campo"><label for="f-prazo">Prazo para a proposta</label>
+        <select id="f-prazo"><option value="">Qualquer data</option><option value="7">Fecha em até 7 dias</option><option value="15">Fecha em até 15 dias</option><option value="30">Fecha em até 30 dias</option></select></div>
+      <div class="campo"><label for="f-me">Porte</label>
+        <select id="f-me"><option value="">Qualquer</option><option value="me">Com cota ou exclusividade ME/EPP</option><option value="ampla">Ampla concorrência</option></select></div>
+      <button class="limpar" id="limpar" type="button">Limpar filtros</button>
+    </aside>
+    <main>
+      <div class="barra">
+        <div class="conta" id="conta"></div>
+        <label class="ordem">Ordenar <select id="ordem"><option value="enc">Prazo mais próximo</option><option value="valor">Maior valor</option><option value="km">Mais perto da capital</option></select></label>
+      </div>
+      <div class="lista" id="lista"></div>
+    </main>
+  </div>
+  <footer id="rodape"></footer>
+</div>
+<script>
+const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const BRL0 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+const NUM = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+let DADOS = [], gerado = '';
+const $ = id => document.getElementById(id);
+
+function dias(enc) { return (new Date(enc) - new Date()) / 864e5; }
+function dataBR(enc) { const d = new Date(enc); return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
+
+function chips(id, valores, marcados) {
+  const cont = {}; DADOS.forEach(o => { const v = o[valores.campo]; cont[v] = (cont[v] || 0) + 1; });
+  $(id).innerHTML = valores.lista.filter(v => cont[v]).map(v => `<label><input type="checkbox" value="${esc(v)}" ${marcados.includes(v) ? 'checked' : ''}>${esc(v)} <small>${cont[v]}</small></label>`).join('');
+}
+function marcados(id) { return [...$(id).querySelectorAll('input:checked')].map(i => i.value); }
+
+function montarFiltros(segs) {
+  chips('f-seg', { campo: 'seg', lista: segs }, segs);
+  chips('f-reg', { campo: 'regiao', lista: ['Capital', 'Grande SP', ...new Set(DADOS.map(o => o.regiao).filter(r => r.startsWith('Até'))), 'Serviço fora da região'] }, ['Capital', 'Grande SP', ...new Set(DADOS.map(o => o.regiao).filter(r => r.startsWith('Até')))]);
+  chips('f-tipo', { campo: 'tipo', lista: ['Serviço', 'Equipamento'] }, ['Serviço']);
+  const mods = [...new Set(DADOS.map(o => o.mod))];
+  chips('f-mod', { campo: 'mod', lista: mods }, mods);
+  document.querySelectorAll('.filtros input, .filtros select').forEach(e => e.addEventListener('input', desenhar));
+  $('ordem').addEventListener('input', desenhar);
+  $('limpar').addEventListener('click', () => { $('busca').value = ''; $('f-prazo').value = ''; $('f-me').value = ''; montarFiltros(segs); desenhar(); });
+}
+
+function filtrar() {
+  const q = norm($('busca').value).trim().split(/\s+/).filter(Boolean);
+  const segs = marcados('f-seg'), regs = marcados('f-reg'), tipos = marcados('f-tipo'), mods = marcados('f-mod');
+  const prazo = +$('f-prazo').value || 0, me = $('f-me').value;
+  return DADOS.filter(o => segs.includes(o.seg) && regs.includes(o.regiao) && tipos.includes(o.tipo) && mods.includes(o.mod)
+    && (!prazo || dias(o.enc) <= prazo)
+    && (!me || (me === 'me' ? /Exclusiva/.test(o.me) : !/Exclusiva/.test(o.me)))
+    && (!q.length || q.every(w => o._txt.includes(w))));
+}
+
+function ficha(o) {
+  const d = dias(o.enc), perto = d <= 3;
+  const itens = (o.itens || []).map(i => `<tr><td class="n">${i.n}</td><td>${esc(i.d)}${i.me ? ' <small>(ME/EPP)</small>' : ''}</td><td class="n">${NUM.format(i.q)} ${esc(i.u)}</td><td class="n">${i.vu != null ? BRL.format(i.vu) : 'sigiloso'}</td><td class="n">${i.vt != null ? BRL.format(i.vt) : ''}</td></tr>`).join('');
+  const docs = (o.docs || []).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.tipo)}</b>${esc(x.titulo)}</a>`).join('');
+  return `<article class="ficha">
+    <div>
+      <div class="onde">${esc(o.mun)} <small>· ${o.regiao === 'Serviço fora da região' ? 'órgão' + (o.km ? ` a ${o.km} km da capital` : ' na capital') : esc(o.regiao) + (o.regiao !== 'Capital' ? ` · ${o.km} km da capital` : '')}</small></div>
+      ${o.local ? `<div class="orgao"><b>Serviço prestado em ${esc(o.local)}</b> (${o.km_local} km da capital)</div>` : ''}
+      <div class="orgao">${esc(o.orgao)}${o.unidade && o.unidade !== o.orgao ? ' · ' + esc(o.unidade) : ''}</div>
+      <p class="objeto">${esc(o.objeto)}</p>
+      <div class="etq"><span class="seg">${esc(o.seg)}</span>${o.tipo === 'Equipamento' ? '<span class="eq">Equipamento</span>' : ''}<span>${esc(o.mod)}</span>${o.srp ? '<span>Registro de preços</span>' : ''}${o.me ? `<span class="${/Exclusiva/.test(o.me) ? 'me' : ''}">${esc(o.me)}</span>` : ''}${o.plataforma ? `<span>${esc(o.plataforma)}</span>` : ''}${o.julg ? `<span>${esc(o.julg)}</span>` : ''}</div>
+    </div>
+    <div class="lado">
+      <div class="valor">${o.valor != null ? BRL0.format(o.valor / 100) : 'Valor sigiloso'}</div>
+      <div class="prazo ${perto ? 'perto' : ''}">Propostas até ${dataBR(o.enc)}</div>
+      <div class="prazo">${(() => { const h = new Date(); h.setHours(0, 0, 0, 0); const e = new Date(o.enc); e.setHours(0, 0, 0, 0); const n = Math.round((e - h) / 864e5); return n <= 0 ? 'fecha hoje' : n === 1 ? 'fecha amanhã' : `faltam ${n} dias`; })()}</div>
+    </div>
+    <details class="mais"><summary>Itens (${o.n_itens || 0}), documentos e links</summary>
+      ${itens ? `<table class="tab-itens"><thead><tr><th class="n">#</th><th>Descrição</th><th class="n">Qtd.</th><th class="n">Unitário máx.</th><th class="n">Total</th></tr></thead><tbody>${itens}</tbody></table>` : '<p>O PNCP não trouxe os itens.</p>'}
+      ${docs ? `<div class="docs">${docs}</div>` : ''}
+      <div class="links"><a href="${esc(o.pncp)}" target="_blank" rel="noopener">Ver no PNCP</a>${o.origem ? `<a href="${esc(o.origem)}" target="_blank" rel="noopener">Sistema de origem</a>` : ''}<span>${esc(o.edital)}${o.processo ? ' · processo ' + esc(o.processo) : ''}</span></div>
+    </details>
+  </article>`;
+}
+
+function desenhar() {
+  const f = filtrar(), ord = $('ordem').value;
+  f.sort(ord === 'valor' ? (a, b) => (b.valor ?? -1) - (a.valor ?? -1) : ord === 'km' ? (a, b) => a.km - b.km || a.enc.localeCompare(b.enc) : (a, b) => a.enc.localeCompare(b.enc));
+  const soma = f.reduce((s, o) => s + (o.valor || 0), 0) / 100;
+  const semana = f.filter(o => dias(o.enc) <= 7).length;
+  const vig = f.filter(o => o.seg === 'Vigilância patrimonial').length;
+  $('placar').innerHTML = `<div class="num"><span>Na seleção</span><b>${f.length}</b><small>de ${DADOS.length} no radar</small></div>
+    <div class="num"><span>Valor estimado</span><b>${BRL0.format(soma)}</b><small>soma dos valores divulgados</small></div>
+    <div class="num"><span>Fecham em 7 dias</span><b>${semana}</b><small>prazo de proposta</small></div>
+    <div class="num"><span>Vigilância</span><b>${vig}</b><small>patrimonial, armada ou desarmada</small></div>`;
+  $('conta').innerHTML = `${f.length} licitações <small>abertas</small>`;
+  $('lista').innerHTML = f.length ? f.map(ficha).join('') : '<div class="vazio">Nenhuma licitação com esses filtros.</div>';
+}
+
+fetch('licitacoes.json?t=' + Date.now()).then(r => r.json()).then(j => {
+  DADOS = j.licitacoes.map(o => ({ ...o, _txt: norm([o.mun, o.orgao, o.unidade, o.objeto, o.seg, (o.itens || []).map(i => i.d).join(' ')].join(' ')) }));
+  gerado = j.gerado_em;
+  $('rodape').textContent = `Dados do PNCP de ${new Date(j.gerado_em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}. Só licitações com prazo de proposta aberto; o valor é o estimado pelo órgão (pode ser sigiloso). Confira sempre o edital no PNCP.`;
+  montarFiltros(j.segmentos);
+  desenhar();
+}).catch(() => { $('lista').innerHTML = '<div class="vazio">Não consegui ler os dados (licitacoes.json).</div>'; });
+</script>
+</body>
+</html>
