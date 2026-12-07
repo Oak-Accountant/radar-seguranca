@@ -1,322 +1,585 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Radar Segurança SP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radar Segurança SP · Licitações de vigilância, portaria, CFTV, brigada e escolta</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-/* Mesmo layout do Radar SP e do Coffee Break: filtros à esquerda, fichas com prazo e valor, itens e documentos do PNCP. */
+/* Layout: mesmo catálogo dos painéis de Natal e Coffee Break, aqui para vigilância, portaria,
+   CFTV/alarme, brigada e escolta. Ponto de saída: a capital (São Paulo/SP); Grande SP = até 60 km; raio total de 100 km.
+   Paleta da Duarte Carvalho Consultoria (azul-marinho) com verde-folha no destaque. */
 :root {
-  --papel: #f5f4f1; --ficha: #ffffff; --tinta: #1b2a3d; --tinta-2: #5d6876; --linha: #dcd8d1;
-  --marinho: #1b2a3d; --marinho-claro: #e4e9f0; --sobre-marinho: #ffffff;
-  --ouro: #9a6b00; --ouro-forte: #f0b400;
-  --verde: #1f6b4a; --verde-claro: #e1f1e8; --ambar: #8a5a00; --ambar-claro: #fdf0d6;
-  --alerta: #a3401a; --alerta-claro: #fbe9e1;
-  --f-display: "Fraunces", Georgia, serif; --f-texto: "Source Sans 3", "Segoe UI", system-ui, sans-serif; --f-num: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --papel: #f5f4f1;
+  --ficha: #ffffff;
+  --tinta: #1b2a3d;
+  --tinta-2: #5d6876;
+  --linha: #dcd8d1;
+  --marinho: #1b2a3d;
+  --marinho-claro: #e4e9f0;
+  --sobre-marinho: #ffffff;
+  --cafe: #2f6b3a;
+  --cafe-fundo: #e2f0e4;
+  --pinho: #1d5f78;
+  --pinho-claro: #e1f1e8;
+  --petroleo: #1d5f78;
+  --petroleo-claro: #def0f6;
+  --alerta: #a3401a;
+  --alerta-claro: #fbe9e1;
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-texto: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-num: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
-@media (prefers-color-scheme: dark) { :root {
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --papel: #14120f; --ficha: #1e1b17; --tinta: #ece8e2; --tinta-2: #a59d92; --linha: #34302a;
+    --marinho: #a9c0dc; --marinho-claro: #232c37; --sobre-marinho: #111418;
+    --cafe: #8fd19e; --cafe-fundo: #1b3321; --pinho: #6cc79a; --pinho-claro: #173327;
+    --petroleo: #74c3df; --petroleo-claro: #15303b; --alerta: #f29a6e; --alerta-claro: #3b2117;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
   --papel: #14120f; --ficha: #1e1b17; --tinta: #ece8e2; --tinta-2: #a59d92; --linha: #34302a;
-  --marinho: #a9c0dc; --marinho-claro: #232c37; --sobre-marinho: #111418; --ouro: #f0c45a;
-  --verde: #6cc79a; --verde-claro: #173327; --ambar: #f2b765; --ambar-claro: #3a2a12; --alerta: #f29a6e; --alerta-claro: #3b2117; color-scheme: dark; } }
+  --marinho: #a9c0dc; --marinho-claro: #232c37; --sobre-marinho: #111418;
+  --cafe: #8fd19e; --cafe-fundo: #1b3321; --pinho: #6cc79a; --pinho-claro: #173327;
+  --petroleo: #74c3df; --petroleo-claro: #15303b; --alerta: #f29a6e; --alerta-claro: #3b2117;
+  color-scheme: dark;
+}
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--papel); color: var(--tinta); font: 16px/1.45 var(--f-texto); padding: 20px max(16px, env(safe-area-inset-left, 0px)) 48px; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font: 16px/1.45 var(--f-texto);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+}
 a { color: var(--marinho); }
-:focus-visible { outline: 2px solid var(--ouro-forte); outline-offset: 2px; }
-.casca { max-width: 1200px; margin: 0 auto; display: grid; gap: 20px; }
-header { display: grid; gap: 12px; }
+:focus-visible { outline: 2px solid var(--cafe); outline-offset: 2px; }
+.casca { max-width: 1180px; margin: 0 auto; display: grid; gap: 20px; }
+
+header { display: grid; gap: 14px; }
 .marca { display: flex; align-items: center; gap: 12px; color: var(--tinta-2); font-size: 0.9rem; }
-.selo { width: 38px; height: 38px; border-radius: 6px; display: grid; place-items: center; background: #1b2a3d; color: var(--ouro-forte); font: 800 0.95rem var(--f-display); flex: none; }
-.marca b { color: var(--tinta); }
+.selo { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--marinho); color: var(--sobre-marinho);
+  font: 800 0.95rem var(--f-display); box-shadow: inset 0 0 0 2px var(--cafe); flex: none; }
+.marca b { color: var(--tinta); font-weight: 700; }
 h1 { font: 800 clamp(1.8rem, 4.4vw, 2.6rem)/1.05 var(--f-display); margin: 0; letter-spacing: -0.015em; text-wrap: balance; }
-h1 em { font-style: normal; color: var(--ouro); }
-.sub { color: var(--tinta-2); max-width: 80ch; margin: 0; }
-.aviso { background: var(--ambar-claro); color: var(--tinta); border-radius: 8px; padding: 10px 14px; font-size: 0.92rem; max-width: 100ch; }
+h1 em { font-style: normal; color: var(--cafe); }
+.sub { color: var(--tinta-2); max-width: 72ch; margin: 0; }
 .placar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 760px) { .placar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .num { background: var(--ficha); border: 1px solid var(--linha); border-radius: 10px; padding: 10px 14px; min-width: 0; }
 .num span { display: block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tinta-2); }
-.num b { display: block; font: 600 1.35rem/1.2 var(--f-num); font-variant-numeric: tabular-nums; margin-top: 2px; }
+.num b { display: block; font: 600 1.35rem/1.2 var(--f-num); font-variant-numeric: tabular-nums; margin-top: 2px; overflow-wrap: anywhere; }
 .num small { color: var(--tinta-2); font-size: 0.82rem; }
-.corpo { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
+.num.ita { box-shadow: inset 4px 0 0 var(--pinho); }
+.num.ctb { box-shadow: inset 4px 0 0 var(--petroleo); }
+
+.corpo { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 24px; align-items: start; }
 @media (max-width: 860px) { .corpo { grid-template-columns: minmax(0, 1fr); } }
 main { min-width: 0; }
-.filtros { background: var(--ficha); border: 1px solid var(--linha); border-radius: 10px; padding: 16px; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; display: grid; gap: 14px; }
-@media (max-width: 860px) { .filtros { position: static; max-height: none; } }
-.filtros h2 { font: 600 1.05rem var(--f-display); margin: 0; }
+
+.filtros { background: var(--ficha); border: 1px solid var(--linha); border-radius: 10px; padding: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+@media (max-width: 860px) { .filtros { position: static; } }
+.filtros summary { font: 600 1.05rem var(--f-display); cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+.filtros summary::-webkit-details-marker { display: none; }
+.filtros summary::after { content: "▾"; color: var(--tinta-2); }
+.filtros[open] summary::after { content: "▴"; }
+.grade { display: grid; gap: 14px; margin-top: 12px; }
 .campo { display: grid; gap: 5px; }
 .campo > label, .campo > .rot { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--tinta-2); }
-input[type="search"], select { width: 100%; font: inherit; font-size: 0.95rem; color: var(--tinta); background: var(--papel); border: 1px solid var(--linha); border-radius: 6px; padding: 7px 9px; min-width: 0; }
+input[type="search"], input[type="number"], select {
+  width: 100%; font: inherit; font-size: 0.95rem; color: var(--tinta); background: var(--papel);
+  border: 1px solid var(--linha); border-radius: 6px; padding: 7px 9px; min-width: 0;
+}
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips label { display: inline-flex; align-items: center; gap: 5px; font-size: 0.86rem; border: 1px solid var(--linha); border-radius: 999px; padding: 3px 10px; cursor: pointer; user-select: none; }
+.chips label { display: inline-flex; align-items: center; gap: 5px; font-size: 0.88rem; border: 1px solid var(--linha); border-radius: 999px; padding: 3px 10px; cursor: pointer; user-select: none; }
 .chips small { color: var(--tinta-2); font-family: var(--f-num); font-size: 0.72rem; }
 .chips input { accent-color: var(--marinho); margin: 0; }
 .chips label:has(input:checked) { background: var(--marinho-claro); border-color: var(--marinho); }
-.limpar { background: none; border: 1px solid var(--linha); color: var(--tinta-2); border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 0.88rem; cursor: pointer; justify-self: start; }
+input[type="range"] { width: 100%; accent-color: var(--marinho); }
+.valor-range { font-family: var(--f-num); font-size: 0.85rem; }
+.check { display: flex; align-items: flex-start; gap: 8px; font-size: 0.95rem; cursor: pointer; }
+.check input { accent-color: var(--marinho); width: 16px; height: 16px; margin: 3px 0 0; flex: none; }
+button { font: inherit; cursor: pointer; }
+.limpar { background: none; border: 1px solid var(--linha); color: var(--tinta-2); border-radius: 6px; padding: 6px 10px; font-size: 0.88rem; }
+
 .barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-.conta { font: 600 1.1rem var(--f-display); } .conta small { font: 400 0.9rem var(--f-texto); color: var(--tinta-2); }
-.ordem { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--tinta-2); } .ordem select { width: auto; }
-.lista { display: grid; gap: 10px; margin-top: 12px; }
-.ficha { background: var(--ficha); border: 1px solid var(--linha); border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 18px; }
-.ficha > div { min-width: 0; }
-.onde { font: 600 1.06rem/1.25 var(--f-texto); } .onde small { font-weight: 400; color: var(--tinta-2); font-size: 0.9rem; }
-.orgao { color: var(--tinta-2); font-size: 0.88rem; }
-.objeto { margin: 6px 0 0; font-size: 0.95rem; overflow-wrap: anywhere; }
-.etq { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.etq span { font-size: 0.78rem; border-radius: 4px; padding: 1px 7px; background: var(--papel); color: var(--tinta-2); border: 1px solid var(--linha); }
-.etq .seg { background: var(--marinho-claro); color: var(--tinta); border-color: transparent; font-weight: 700; }
-.etq .me { color: var(--verde); background: var(--verde-claro); border-color: transparent; font-weight: 700; }
-.etq .eq { color: var(--ambar); background: var(--ambar-claro); border-color: transparent; font-weight: 700; }
-.lado { text-align: right; display: grid; gap: 2px; align-content: start; }
-.valor { font: 600 1.12rem var(--f-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.prazo { font-size: 0.88rem; color: var(--tinta-2); white-space: nowrap; }
-.prazo.perto { color: var(--alerta); font-weight: 700; }
-details.mais { grid-column: 1 / -1; border-top: 1px dashed var(--linha); padding-top: 8px; margin-top: 4px; }
-details.mais summary { cursor: pointer; font-size: 0.9rem; color: var(--marinho); font-weight: 600; }
-.tab-itens { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.86rem; }
-.tab-itens th, .tab-itens td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--linha); vertical-align: top; }
-.tab-itens td.n, .tab-itens th.n { text-align: right; font-family: var(--f-num); white-space: nowrap; }
-.docs { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 0.88rem; }
-.docs b { font-size: 0.72rem; background: var(--marinho-claro); border-radius: 3px; padding: 0 5px; margin-right: 4px; }
-.links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 0.9rem; }
-.vazio { background: var(--ficha); border: 1px dashed var(--linha); border-radius: 10px; padding: 24px; text-align: center; color: var(--tinta-2); }
-footer { color: var(--tinta-2); font-size: 0.85rem; }
 .esq { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
 .vistas { display: inline-flex; border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; }
-.vistas button { background: var(--ficha); color: var(--tinta-2); border: 0; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+.vistas button { background: var(--ficha); color: var(--tinta-2); border: 0; padding: 6px 14px; font-weight: 600; }
 .vistas button[aria-pressed="true"] { background: var(--marinho); color: var(--sobre-marinho); }
+.conta { font: 600 1.1rem var(--f-display); }
+.conta small { font: 400 0.9rem var(--f-texto); color: var(--tinta-2); }
+.ordem { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--tinta-2); }
+.ordem select { width: auto; }
 .cidade-sel { display: inline-flex; align-items: center; gap: 6px; background: var(--marinho-claro); border: 1px solid var(--marinho); border-radius: 999px; padding: 2px 4px 2px 12px; font-size: 0.9rem; font-weight: 600; }
-.cidade-sel button { background: none; border: 0; color: var(--tinta-2); font-size: 1rem; padding: 2px 6px; cursor: pointer; }
-.mapa { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 14px; align-items: start; }
+.cidade-sel button { background: none; border: 0; color: var(--tinta-2); font-size: 1rem; line-height: 1; padding: 2px 6px; }
+.lista { display: grid; gap: 10px; margin-top: 12px; }
+.uf-tit { margin: 14px 0 0; font: 600 1.15rem var(--f-display); display: flex; align-items: baseline; gap: 10px; border-bottom: 2px solid var(--linha); padding-bottom: 4px; }
+.uf-tit:first-child { margin-top: 0; }
+.uf-tit small { font: 400 0.9rem var(--f-texto); color: var(--tinta-2); }
+
+.ficha { background: var(--ficha); border: 1px solid var(--linha); border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 18px; }
+.ficha.alvo { border-color: var(--cafe); box-shadow: inset 4px 0 0 var(--cafe); }
+.ficha.hist { opacity: 0.88; }
+.ficha > div { min-width: 0; }
+.onde { font: 600 1.06rem/1.25 var(--f-texto); }
+.onde small { font-weight: 400; color: var(--tinta-2); font-size: 0.9rem; }
+.orgao { color: var(--tinta-2); font-size: 0.88rem; }
+.objeto { margin: 6px 0 0; font-size: 0.95rem; overflow-wrap: anywhere; text-wrap: pretty; }
+.nota-f { margin: 4px 0 0; font-size: 0.88rem; color: var(--cafe); }
+.etq { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.etq span { font-size: 0.78rem; border-radius: 4px; padding: 1px 7px; background: var(--papel); color: var(--tinta-2); border: 1px solid var(--linha); }
+.etq .reg { color: var(--pinho); background: var(--pinho-claro); border-color: transparent; font-weight: 700; }
+.etq .ctb { color: var(--petroleo); background: var(--petroleo-claro); border-color: transparent; font-weight: 700; }
+.etq .alv { color: var(--cafe); background: var(--cafe-fundo); border-color: transparent; font-weight: 700; }
+.lado-ficha { text-align: right; display: grid; gap: 4px; align-content: start; }
+.valor { font: 600 1.12rem var(--f-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.valor small { display: block; font: 400 0.75rem var(--f-texto); color: var(--tinta-2); }
+.prazo { justify-self: end; font: 600 0.85rem var(--f-num); border-radius: 4px; padding: 2px 8px; background: var(--papel); color: var(--tinta-2); white-space: nowrap; }
+.prazo.logo { background: var(--alerta-claro); color: var(--alerta); }
+.prazo.fim { text-decoration: line-through; }
+.quando { font-size: 0.85rem; color: var(--tinta-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.docs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 1px dashed var(--linha); padding-top: 10px; margin-top: 4px; }
+.bt { display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; font-weight: 600; text-decoration: none; border-radius: 6px; padding: 5px 11px; border: 1px solid var(--linha); color: var(--tinta); background: var(--ficha); max-width: 100%; }
+.bt:hover { border-color: var(--marinho); }
+.bt.pncp { border-color: var(--marinho); color: var(--sobre-marinho); background: var(--marinho); }
+.bt.tr { border-color: var(--cafe); }
+.bt i { font-style: normal; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; color: var(--tinta-2); }
+.bt.pncp i { color: inherit; opacity: 0.8; }
+.outros { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.nota-tr { font-size: 0.8rem; color: var(--tinta-2); }
+details.mais { grid-column: 1 / -1; }
+details.mais summary { cursor: pointer; font-size: 0.88rem; font-weight: 600; color: var(--marinho); }
+.tab-itens { overflow-x: auto; margin-top: 8px; }
+.tab-itens table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+.tab-itens th, .tab-itens td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+.tab-itens th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--tinta-2); }
+.tab-itens td.n { text-align: right; font-family: var(--f-num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 560px) {
+  .ficha { grid-template-columns: minmax(0, 1fr); }
+  .lado-ficha { text-align: left; grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 10px; }
+  .prazo { justify-self: start; }
+}
+.vazio { padding: 28px; text-align: center; color: var(--tinta-2); background: var(--ficha); border: 1px dashed var(--linha); border-radius: 10px; }
+.nota { color: var(--tinta-2); font-size: 0.85rem; max-width: 78ch; margin-top: 20px; }
+
+.mapa { margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 14px; align-items: start; }
 @media (max-width: 1000px) { .mapa { grid-template-columns: minmax(0, 1fr); } }
 .quadro { position: relative; background: var(--ficha); border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; }
 .quadro svg { display: block; width: 100%; height: auto; touch-action: none; cursor: grab; user-select: none; }
+.quadro svg.arrastando { cursor: grabbing; }
 .quadro path { stroke: var(--linha); stroke-width: 0.5; vector-effect: non-scaling-stroke; fill: var(--papel); }
-.quadro path.b1, .legenda .lg1 { fill: color-mix(in srgb, var(--marinho) 25%, var(--ficha)); background: color-mix(in srgb, var(--marinho) 25%, var(--ficha)); }
-.quadro path.b2, .legenda .lg2 { fill: color-mix(in srgb, var(--marinho) 55%, var(--ficha)); background: color-mix(in srgb, var(--marinho) 55%, var(--ficha)); }
-.quadro path.b3, .legenda .lg3 { fill: var(--marinho); background: var(--marinho); }
+.quadro path.contorno { fill: none; stroke: var(--tinta-2); stroke-width: 1.8; pointer-events: none; }
+.quadro path.b1, .legenda .lg1 { fill: color-mix(in srgb, var(--cafe) 30%, var(--ficha)); background: color-mix(in srgb, var(--cafe) 30%, var(--ficha)); }
+.quadro path.b2, .legenda .lg2 { fill: color-mix(in srgb, var(--cafe) 62%, var(--ficha)); background: color-mix(in srgb, var(--cafe) 62%, var(--ficha)); }
+.quadro path.b3, .legenda .lg3 { fill: var(--cafe); background: var(--cafe); }
 .legenda .lg0 { background: var(--papel); }
-.quadro path.sel { stroke: var(--ouro-forte); stroke-width: 2.5; } .quadro path:hover { stroke: var(--tinta); stroke-width: 1.5; }
-.quadro circle.raio { fill: none; stroke: var(--ouro); stroke-width: 1.4; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; pointer-events: none; }
-.quadro circle.casa { fill: var(--ouro-forte); stroke: var(--ficha); stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: none; }
-.quadro text.casa-t { font: 700 12px var(--f-texto); fill: var(--tinta); paint-order: stroke; stroke: var(--ficha); stroke-width: 3px; pointer-events: none; }
+.quadro path.sel { stroke: var(--marinho); stroke-width: 2.5; }
+.quadro path:hover { stroke: var(--tinta); stroke-width: 1.5; }
+.quadro circle.raio { fill: none; stroke-width: 1.4; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; pointer-events: none; }
+.quadro circle.raio.ita { stroke: var(--pinho); }
+.quadro circle.raio.ctb { stroke: var(--petroleo); }
+.quadro circle.casa { stroke: var(--ficha); stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: none; }
+.quadro circle.casa.ita { fill: var(--pinho); }
+.quadro circle.casa.ctb { fill: var(--petroleo); }
+.quadro text.casa-t { font: 700 13px var(--f-texto); fill: var(--tinta); paint-order: stroke; stroke: var(--ficha); stroke-width: 3px; pointer-events: none; }
 .zoom { position: absolute; top: 10px; left: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
-.zoom button { background: var(--ficha); color: var(--tinta); border: 1px solid var(--linha); border-radius: 6px; padding: 4px 10px; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.zoom button { background: var(--ficha); color: var(--tinta); border: 1px solid var(--linha); border-radius: 6px; padding: 4px 10px; font-size: 0.85rem; font-weight: 600; }
 .legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 12px; border-top: 1px solid var(--linha); font-size: 0.8rem; color: var(--tinta-2); }
 .legenda i { display: inline-block; width: 14px; height: 10px; border: 1px solid var(--linha); border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
-.legenda .lgr { border: 1px dashed var(--ouro); background: transparent; }
-.dica { position: absolute; pointer-events: none; background: var(--tinta); color: var(--papel); border-radius: 6px; padding: 6px 9px; font-size: 0.82rem; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); }
-.mapa-lado { display: grid; gap: 12px; }
+.legenda .lgi { border: 1px dashed var(--pinho); background: transparent; }
+.legenda .lgc { border: 1px dashed var(--petroleo); background: transparent; }
+.dica { position: absolute; pointer-events: none; background: var(--tinta); color: var(--papel); border-radius: 6px; padding: 6px 9px; font-size: 0.82rem; line-height: 1.35; white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); }
+.lado { display: grid; gap: 12px; }
 .cartao { background: var(--ficha); border: 1px solid var(--linha); border-radius: 10px; padding: 12px 14px; }
 .cartao h4 { margin: 0 0 6px; font: 600 0.98rem var(--f-display); }
-.cartao p { margin: 2px 0; font-size: 0.9rem; color: var(--tinta-2); } .cartao p b { color: var(--tinta); font-family: var(--f-num); font-weight: 500; }
-.cartao .ir { margin-top: 8px; background: var(--marinho); color: var(--sobre-marinho); border: 0; border-radius: 6px; padding: 6px 12px; font: inherit; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.cartao p { margin: 2px 0; font-size: 0.9rem; color: var(--tinta-2); }
+.cartao p b { color: var(--tinta); font-family: var(--f-num); font-weight: 500; }
+.cartao .ir { margin-top: 8px; background: var(--marinho); color: var(--sobre-marinho); border: 0; border-radius: 6px; padding: 6px 12px; font-weight: 600; font-size: 0.88rem; }
 .ranking { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.ranking button { width: 100%; display: flex; justify-content: space-between; gap: 8px; background: none; border: 0; border-radius: 4px; padding: 3px 4px; color: var(--tinta); font: inherit; font-size: 0.9rem; text-align: left; cursor: pointer; }
-.ranking button:hover { background: var(--marinho-claro); } .ranking small { font-family: var(--f-num); color: var(--tinta-2); white-space: nowrap; }
-@media (max-width: 560px) { .ficha { grid-template-columns: minmax(0, 1fr); } .lado { text-align: left; } }
+.ranking button { width: 100%; display: flex; justify-content: space-between; gap: 8px; background: none; border: 0; border-radius: 4px; padding: 3px 4px; color: var(--tinta); font-size: 0.9rem; text-align: left; }
+.ranking button:hover { background: var(--marinho-claro); }
+.ranking small { font-family: var(--f-num); color: var(--tinta-2); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { .ficha { transition: border-color .15s; } .ficha:hover { border-color: var(--marinho); } }
 </style>
+
 </head>
 <body>
 <div class="casca">
   <header>
-    <div class="marca"><div class="selo">DC</div><div><b>Duarte Carvalho Consultoria</b> · Radar de licitações</div></div>
-    <h1>Radar <em>Segurança</em> SP</h1>
-    <p class="sub">Licitações abertas de serviços de segurança na capital, na Grande SP e até 100 km da capital: vigilância patrimonial, portaria e controle de acesso, monitoramento e CFTV, brigada de incêndio, escolta e segurança de eventos. Dados públicos do PNCP.</p>
-    <p class="aviso">Antes de disputar, confira no edital: vigilância e escolta armada só podem ser prestadas por empresa autorizada pela Polícia Federal; os editais costumam pedir atestado de capacidade técnica, planilha de custos por posto pela convenção coletiva da categoria e, em alguns casos, visita técnica.</p>
+    <div class="marca"><div class="selo" aria-hidden="true">DC</div><div>Preparado por <b>Duarte Carvalho Consultoria</b> para o <b>Radar Segurança SP</b> · até 100 km da capital · <span id="coleta">PNCP</span></div></div>
+    <h1>Radar Segurança SP: licitações de <em>vigilância, portaria, CFTV e alarme, brigada e escolta</em> até 100 km de São Paulo</h1>
+    <p class="sub">Licitações com proposta aberta até 100 km da capital, separadas entre Grande São Paulo (até 60 km) e de 60 a 100 km. Cada ficha traz prazo, valor, itens com preço máximo e a distância da capital.</p>
     <div class="placar" id="placar"></div>
   </header>
+
   <div class="corpo">
-    <aside class="filtros" aria-label="Filtros">
-      <h2>Filtros</h2>
-      <div class="campo"><label for="busca">Buscar</label><input type="search" id="busca" placeholder="Cidade, órgão ou palavra do objeto"></div>
-      <div class="campo"><span class="rot">Tipo de serviço</span><div class="chips" id="f-seg"></div></div>
-      <div class="campo"><span class="rot">Região</span><div class="chips" id="f-reg"></div></div>
-      <div class="campo"><span class="rot">O que se contrata</span><div class="chips" id="f-tipo"></div></div>
-      <div class="campo"><span class="rot">Modalidade</span><div class="chips" id="f-mod"></div></div>
-      <div class="campo"><label for="f-prazo">Prazo para a proposta</label>
-        <select id="f-prazo"><option value="">Qualquer data</option><option value="7">Fecha em até 7 dias</option><option value="15">Fecha em até 15 dias</option><option value="30">Fecha em até 30 dias</option></select></div>
-      <div class="campo"><label for="f-me">Porte</label>
-        <select id="f-me"><option value="">Qualquer</option><option value="me">Com cota ou exclusividade ME/EPP</option><option value="ampla">Ampla concorrência</option></select></div>
-      <button class="limpar" id="limpar" type="button">Limpar filtros</button>
-    </aside>
+    <details class="filtros" id="painel" open>
+      <summary>Filtros</summary>
+      <div class="grade">
+        <div class="campo">
+          <label for="f-busca">Cidade, órgão ou objeto</label>
+          <input type="search" id="f-busca" placeholder="ex.: vigilância, CFTV, Guarulhos" autocomplete="off">
+        </div>
+        <div class="campo">
+          <span class="rot">Região</span>
+          <div class="chips" id="f-reg"></div>
+        </div>
+        <div class="campo">
+          <span class="rot">Estado</span>
+          <div class="chips" id="f-uf"></div>
+        </div>
+        <div class="campo">
+          <label for="f-km">Distância da capital (ponto de saída)</label>
+          <input type="range" id="f-km" min="25" max="700" step="25" value="700">
+          <span class="valor-range" id="f-km-v">até 700 km</span>
+        </div>
+        <div class="campo">
+          <span class="rot">Tipo</span>
+          <div class="chips" id="f-tipos"></div>
+        </div>
+        <div class="campo">
+          <span class="rot">Plataforma</span>
+          <div class="chips" id="f-plat"></div>
+        </div>
+        <div class="campo">
+          <span class="rot">Valor estimado (R$)</span>
+          <div class="par">
+            <input type="number" id="f-vmin" placeholder="de" min="0" step="10000" inputmode="numeric" aria-label="Valor estimado a partir de">
+            <input type="number" id="f-vmax" placeholder="até" min="0" step="10000" inputmode="numeric" aria-label="Valor estimado até">
+          </div>
+        </div>
+        <div class="campo">
+          <span class="rot">Prazo e histórico</span>
+          <label class="check"><input type="checkbox" id="f-abertas" checked> Esconder as encerradas</label>
+          <label class="check"><input type="checkbox" id="f-hist"> Mostrar compras já feitas, quando houver (referência de preço)</label>
+        </div>
+        <button type="button" class="limpar" id="limpar">Limpar filtros</button>
+      </div>
+    </details>
+
     <main>
       <div class="barra">
         <div class="esq">
-          <div class="vistas" role="group" aria-label="Visualização"><button type="button" id="v-lista" aria-pressed="true">Lista</button><button type="button" id="v-mapa" aria-pressed="false">Mapa</button></div>
+          <div class="vistas" role="group" aria-label="Visualização">
+            <button type="button" id="v-lista" aria-pressed="true">Lista</button>
+            <button type="button" id="v-mapa" aria-pressed="false">Mapa</button>
+          </div>
           <div class="conta" id="conta"></div>
           <span class="cidade-sel" id="cidade-sel" hidden><span id="cidade-nome"></span><button type="button" id="cidade-x" aria-label="Tirar o filtro de cidade">✕</button></span>
         </div>
-        <label class="ordem">Ordenar <select id="ordem"><option value="enc">Prazo mais próximo</option><option value="valor">Maior valor</option><option value="km">Mais perto da capital</option></select></label>
+        <label class="ordem" for="f-ordem">Ordenar por
+          <select id="f-ordem">
+            <option value="prazo">Encerra primeiro</option>
+            <option value="perto">Mais perto da capital</option>
+            <option value="maior">Maior valor</option>
+            <option value="menor">Menor valor</option>
+          </select>
+        </label>
       </div>
-      <div class="lista" id="lista"></div>
+      <div class="lista" id="lista"><div class="vazio">Carregando as licitações…</div></div>
       <div class="mapa" id="mapa" hidden>
         <div class="quadro" id="quadro">
-          <svg id="svg" role="img" aria-label="Mapa de São Paulo com as licitações de segurança por município"></svg>
-          <div class="zoom"><button type="button" data-z="grande">Grande SP</button><button type="button" data-z="raio">100 km</button><button type="button" data-z="tudo">Estado</button><button type="button" data-z="+" aria-label="Aproximar">+</button><button type="button" data-z="-" aria-label="Afastar">−</button></div>
+          <svg id="svg" role="img" aria-label="Mapa do estado de São Paulo com as licitações por município"></svg>
+          <div class="zoom">
+            <button type="button" data-z="tudo">Estado todo</button>
+            <button type="button" data-z="itapeva">Capital</button>
+            <button type="button" data-z="+" aria-label="Aproximar">+</button>
+            <button type="button" data-z="-" aria-label="Afastar">−</button>
+          </div>
           <div class="dica" id="dica" hidden></div>
           <div class="legenda" id="legenda"></div>
         </div>
-        <div class="mapa-lado"><div class="cartao" id="info"></div><div class="cartao"><h4>Cidades com licitação</h4><ol class="ranking" id="ranking"></ol></div></div>
+        <div class="lado">
+          <div class="cartao" id="info"></div>
+          <div class="cartao"><h4>Mais perto da capital</h4><ol class="ranking" id="ranking"></ol></div>
+        </div>
       </div>
+      <p class="nota" id="nota-fonte">Fonte: Portal Nacional de Contratações Públicas (PNCP), busca de licitações com proposta aberta até 100 km da capital (SP) (concorrência eletrônica, pregão eletrônico e presencial, e dispensa; data e hora no topo da página). Itens, preços máximos e documentos (edital, termo de referência e anexos) vêm da API do PNCP; os documentos abrem direto no PNCP. Distâncias em linha reta a partir da capital, aproximadas; a estrada é maior. Ficaram de fora vigilância sanitária e epidemiológica, segurança do trabalho, compra de extintores, EPI, uniformes, viaturas e armamento. Antes de decidir, leia o edital: autorização de funcionamento da Polícia Federal (vigilância), atestados por número de postos, visita técnica e forma de pagamento estão lá.</p>
     </main>
   </div>
-  <footer id="rodape"></footer>
 </div>
+
 <script>
-const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-const BRL0 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
-const NUM = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-let DADOS = [], gerado = '';
-const $ = id => document.getElementById(id);
+const $ = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const semAcento = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const brl = (c) => c == null ? "sigiloso" : "R$ " + (c / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const brlCurto = (c) => c >= 100000000 ? "R$ " + (c / 100000000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mi" : "R$ " + Math.round(c / 100000).toLocaleString("pt-BR") + " mil";
+const num = (s) => { const n = Number(s); return Number.isFinite(n) ? n : null; };
+const agora = new Date();
+const REGIOES = [["itapeva", "Grande São Paulo (até 60 km)"], ["outras", "De 60 a 100 km"]];
+const UFS = [["SP", "São Paulo"]];
+const TIPOS = ["Vigilância patrimonial", "Portaria e controle de acesso", "Monitoramento, CFTV e alarme", "Brigada e bombeiro civil", "Escolta e segurança de eventos"];
+const DRONE = TIPOS[0];
+let CAIXAS = {};
+let L = [], MAPA = null, ITAPEVA = null, cidadeSel = null, vb = null, paths = [];
+const ehHist = (o) => o.grupo === "historico";
+const aberta = (o) => !ehHist(o) && new Date(o.enc) > agora;
 
-function dias(enc) { return (new Date(enc) - new Date()) / 864e5; }
-function dataBR(enc) { const d = new Date(enc); return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
-
-function chips(id, valores, marcados) {
-  const cont = {}; DADOS.forEach(o => { const v = o[valores.campo]; cont[v] = (cont[v] || 0) + 1; });
-  $(id).innerHTML = valores.lista.filter(v => cont[v]).map(v => `<label><input type="checkbox" value="${esc(v)}" ${marcados.includes(v) ? 'checked' : ''}>${esc(v)} <small>${cont[v]}</small></label>`).join('');
+function prazoTxt(o) {
+  if (ehHist(o)) return ["já realizada", ""];
+  const ms = new Date(o.enc) - agora;
+  if (ms <= 0) return ["encerrada", "fim"];
+  const h = ms / 36e5;
+  if (h < 24) return ["faltam " + Math.max(1, Math.round(h)) + " h", "logo"];
+  const d = Math.floor(h / 24);
+  return ["faltam " + d + (d === 1 ? " dia" : " dias"), d <= 2 ? "logo" : ""];
 }
-function marcados(id) { return [...$(id).querySelectorAll('input:checked')].map(i => i.value); }
+const fmtQuando = (o) => {
+  const d = new Date(o.enc);
+  if (ehHist(o)) return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+  return d.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" }) + " às " + o.hora;
+};
 
-function montarFiltros(segs) {
-  chips('f-seg', { campo: 'seg', lista: segs }, segs);
-  chips('f-reg', { campo: 'regiao', lista: ['Capital', 'Grande SP', ...new Set(DADOS.map(o => o.regiao).filter(r => r.startsWith('Até'))), 'Serviço fora da região'] }, ['Capital', 'Grande SP', ...new Set(DADOS.map(o => o.regiao).filter(r => r.startsWith('Até')))]);
-  chips('f-tipo', { campo: 'tipo', lista: ['Serviço', 'Equipamento'] }, ['Serviço']);
-  const mods = [...new Set(DADOS.map(o => o.mod))];
-  chips('f-mod', { campo: 'mod', lista: mods }, mods);
-  document.querySelectorAll('.filtros input, .filtros select').forEach(e => e.addEventListener('input', desenhar));
-  $('ordem').addEventListener('input', desenhar);
-  $('limpar').addEventListener('click', () => { cidadeSel = null; $('busca').value = ''; $('f-prazo').value = ''; $('f-me').value = ''; montarFiltros(segs); desenhar(); });
+async function carregar() {
+  try {
+    const [r1, r2] = await Promise.all([fetch("licitacoes.json", { cache: "no-cache" }), fetch("mapa_sp.json")]);
+    const d = await r1.json(); MAPA = await r2.json();
+    // a capital é o único ponto de saída: Grande SP = até 60 km (a variável ITAPEVA guarda o índice da capital no mapa)
+    L = [].concat(d.licitacoes || []).filter((o) => o.km != null); ITAPEVA = d.itapeva;
+    L.forEach((o) => { o.regiao = o.km <= 60 ? "itapeva" : "outras"; });
+    // o arquivo diário às vezes traz um documento ou item só como objeto, não como lista
+    L.forEach((o) => { o.docs = [].concat(o.docs || []); o.itens = [].concat(o.itens || []); });
+    const g = new Date(d.gerado_em);
+    $("coleta").textContent = "PNCP, busca de " + g.toLocaleDateString("pt-BR") + " às " + g.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    preencher(); montarMapa(); restaurar(); aplicar();
+  } catch (e) {
+    $("lista").innerHTML = `<div class="vazio">Não deu para carregar os dados (${esc(e.message)}). Recarregue a página.</div>`;
+  }
 }
 
-function filtrar() {
-  const q = norm($('busca').value).trim().split(/\s+/).filter(Boolean);
-  const segs = marcados('f-seg'), regs = marcados('f-reg'), tipos = marcados('f-tipo'), mods = marcados('f-mod');
-  const prazo = +$('f-prazo').value || 0, me = $('f-me').value;
-  return DADOS.filter(o => segs.includes(o.seg) && regs.includes(o.regiao) && tipos.includes(o.tipo) && mods.includes(o.mod)
-    && (!prazo || dias(o.enc) <= prazo)
-    && (!me || (me === 'me' ? /Exclusiva/.test(o.me) : !/Exclusiva/.test(o.me)))
-    && (!q.length || q.every(w => o._txt.includes(w))));
+function chips(el, campo, valores, rotulos) {
+  const cont = {}; L.filter((o) => !ehHist(o)).forEach((o) => { cont[o[campo]] = (cont[o[campo]] || 0) + 1; });
+  el.innerHTML = valores.map((v, i) => `<label><input type="checkbox" value="${esc(v)}" checked> ${esc(rotulos ? rotulos[i] : v)} <small>${cont[v] || 0}</small></label>`).join("");
+}
+function preencher() {
+  chips($("f-reg"), "regiao", REGIOES.map((r) => r[0]), REGIOES.map((r) => r[1]));
+  chips($("f-uf"), "uf", UFS.map((u) => u[0]), UFS.map((u) => u[1]));
+  chips($("f-tipos"), "tipo", TIPOS);
+  const vivos = L.filter((o) => !ehHist(o));
+  const plats = [...new Set(L.map((o) => o.plataforma))].sort((a, b) => vivos.filter((o) => o.plataforma === b).length - vivos.filter((o) => o.plataforma === a).length);
+  chips($("f-plat"), "plataforma", plats);
+}
+function marcados(id) { return [...$(id).querySelectorAll("input:checked")].map((i) => i.value); }
+
+function filtros() {
+  const q = semAcento($("f-busca").value.trim());
+  const km = +$("f-km").value;
+  const ufs = marcados("f-uf"), regs = marcados("f-reg"), tipos = marcados("f-tipos"), plats = marcados("f-plat");
+  const vmin = num($("f-vmin").value), vmax = num($("f-vmax").value);
+  const soAbertas = $("f-abertas").checked, hist = $("f-hist").checked;
+  return (o) => {
+    if (ehHist(o) && !hist) return false;
+    if (q && !semAcento(o.mun + " " + o.orgao + " " + o.objeto).includes(q)) return false;
+    if (!ufs.includes(o.uf) || !regs.includes(o.regiao)) return false;
+    if (km < 700 && o.km > km) return false;
+    if (!tipos.includes(o.tipo) || !plats.includes(o.plataforma)) return false;
+    if ($("f-vmin").value && (o.valor == null || o.valor < vmin * 100)) return false;
+    if ($("f-vmax").value && (o.valor == null || o.valor > vmax * 100)) return false;
+    if (soAbertas && !ehHist(o) && new Date(o.enc) <= agora) return false;
+    return true;
+  };
 }
 
+function placar() {
+  const ab = L.filter(aberta);
+  const soma = ab.reduce((s, o) => s + (o.valor || 0), 0);
+  const ita = ab.filter((o) => o.regiao === "itapeva");
+  const prox = ab.slice().sort((a, b) => a.enc.localeCompare(b.enc))[0];
+  const cb = ab.filter((o) => o.tipo === DRONE).length;
+  const por = TIPOS.map((t) => [t, ab.filter((o) => o.tipo === t).length]).filter((x) => x[1]);
+  $("placar").innerHTML = `
+    <div class="num"><span>Abertas</span><b>${ab.length}</b><small>${cb} de vigilância patrimonial${prox ? " · a próxima fecha em " + esc(prox.mun) + ", " + fmtQuando(prox) : ""}</small></div>
+    <div class="num"><span>Valor estimado somado</span><b>${brlCurto(soma)}</b><small>${ab.filter((o) => o.valor == null).length} com valor sigiloso</small></div>
+    <div class="num ita"><span>Grande São Paulo (até 60 km)</span><b>${ita.length}</b><small>${ita.length ? brlCurto(ita.reduce((s, o) => s + (o.valor || 0), 0)) : "nenhuma aberta"}</small></div>
+    <div class="num"><span>Por serviço</span><b>${por.length} frentes</b><small>${por.map(([t, n]) => esc(t) + " " + n).join(" · ") || "nenhuma aberta"}</small></div>`;
+}
+
+const ORDEM = {
+  prazo: (a, b) => (ehHist(a) - ehHist(b)) || (ehHist(a) ? b.enc.localeCompare(a.enc) : a.enc.localeCompare(b.enc)),
+  perto: (a, b) => a.km - b.km || a.enc.localeCompare(b.enc),
+  maior: (a, b) => (b.valor ?? -1) - (a.valor ?? -1),
+  menor: (a, b) => (a.valor ?? 9e15) - (b.valor ?? 9e15),
+};
+function distTxt(o) {
+  return o.km === 0 ? "na capital" : `≈ ${o.km} km da capital`;
+}
 function ficha(o) {
-  const d = dias(o.enc), perto = d <= 3;
-  const itens = (o.itens || []).map(i => `<tr><td class="n">${i.n}</td><td>${esc(i.d)}${i.me ? ' <small>(ME/EPP)</small>' : ''}</td><td class="n">${NUM.format(i.q)} ${esc(i.u)}</td><td class="n">${i.vu != null ? BRL.format(i.vu) : 'sigiloso'}</td><td class="n">${i.vt != null ? BRL.format(i.vt) : ''}</td></tr>`).join('');
-  const docs = (o.docs || []).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.tipo)}</b>${esc(x.titulo)}</a>`).join('');
-  return `<article class="ficha">
+  const [ptxt, pcls] = prazoTxt(o);
+  const tags = [];
+  if (o.grupo === "alvo") tags.push(`<span class="alv">Pedido do cliente</span>`);
+  if (o.regiao === "itapeva") tags.push(`<span class="reg">Grande SP</span>`);
+  tags.push(`<span>${esc(o.tipo)}</span>`, `<span>${esc(o.modalidade)}</span>`, `<span>${esc(o.plataforma)}</span>`);
+  if (o.itens.length) tags.push(`<span>${o.itens.length} ${o.itens.length === 1 ? "item" : "itens"}</span>`);
+  const itens = o.itens.length ? `
+    <div class="tab-itens"><table><thead><tr><th>Item</th><th>Descrição</th><th>Qtd.</th><th>Unid.</th><th>Preço máx. unit.</th><th>Preço máx. total</th></tr></thead><tbody>
+    ${o.itens.map((i) => `<tr><td class="n">${esc(i.n)}</td><td>${esc(i.d)}</td><td class="n">${qtd(i.q)}</td><td>${esc(i.u)}</td><td class="n">${din(i.vu)}</td><td class="n">${din(i.vt)}</td></tr>`).join("")}
+    </tbody></table></div>` : "";
+  const docs = o.docs || [];
+  const edital = docs.filter((x) => x.tipo === "Edital"), tr = docs.filter((x) => x.tipo === "TR"), anexos = docs.filter((x) => x.tipo === "Anexo");
+  const bt = (x, cls, rot) => `<a class="bt ${cls}" href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(x.titulo)}"><i>${rot}</i>${esc(curto(x.titulo))}</a>`;
+  const principais = [...edital.slice(0, 2).map((x) => bt(x, "", "EDITAL")), ...tr.slice(0, 2).map((x) => bt(x, "tr", "TR"))];
+  const extra = edital.slice(2).concat(tr.slice(2), anexos);
+  if (!principais.length && extra.length) principais.push(bt(extra.shift(), "", "DOC"));
+  const notaDocs = ehHist(o) ? "Edital e anexos na página do PNCP." : !docs.length ? "Edital e anexos na página do PNCP." : !tr.length ? "Termo de referência dentro do edital (anexo)." : "";
+  o._docsHtml = principais.join("") + (notaDocs ? `<span class="nota-tr">${notaDocs}</span>` : "");
+  const resumo = [itens ? "Itens e preços máximos" : "", extra.length ? extra.length + (extra.length === 1 ? " documento a mais" : " documentos a mais") : ""].filter(Boolean).join(" · ");
+  const mais = resumo ? `<details class="mais"><summary>${resumo}</summary>${itens}${extra.length ? `<div class="outros">${extra.map((x) => bt(x, "", x.tipo === "TR" ? "TR" : x.tipo === "Edital" ? "EDITAL" : "ANEXO")).join("")}</div>` : ""}</details>` : "";
+  const valorRot = ehHist(o) ? (o.hom != null ? `estimado · saiu por ${brl(o.hom)}` : "estimado · sem homologação") : "valor estimado";
+  return `<article class="ficha${o.grupo === "alvo" ? " alvo" : ""}${ehHist(o) ? " hist" : ""}">
     <div>
-      <div class="onde">${esc(o.mun)} <small>· ${o.regiao === 'Serviço fora da região' ? 'órgão' + (o.km ? ` a ${o.km} km da capital` : ' na capital') : esc(o.regiao) + (o.regiao !== 'Capital' ? ` · ${o.km} km da capital` : '')}</small></div>
-      ${o.local ? `<div class="orgao"><b>Serviço prestado em ${esc(o.local)}</b> (${o.km_local} km da capital)</div>` : ''}
-      <div class="orgao">${esc(o.orgao)}${o.unidade && o.unidade !== o.orgao ? ' · ' + esc(o.unidade) : ''}</div>
-      <p class="objeto">${esc(o.objeto)}</p>
-      <div class="etq"><span class="seg">${esc(o.seg)}</span>${o.tipo === 'Equipamento' ? '<span class="eq">Equipamento</span>' : ''}<span>${esc(o.mod)}</span>${o.srp ? '<span>Registro de preços</span>' : ''}${o.me ? `<span class="${/Exclusiva/.test(o.me) ? 'me' : ''}">${esc(o.me)}</span>` : ''}${o.plataforma ? `<span>${esc(o.plataforma)}</span>` : ''}${o.julg ? `<span>${esc(o.julg)}</span>` : ''}</div>
+      <div class="onde">${esc(o.mun)}/${esc(o.uf)} <small>· ${distTxt(o)}</small></div>
+      <div class="orgao">${esc(cap(o.orgao))} · ${esc(o.edital)}</div>
+      <p class="objeto">${esc(cap(o.objeto))}</p>
+      ${o.nota ? `<p class="nota-f">${esc(o.nota)}</p>` : ""}
+      <div class="etq">${tags.join("")}</div>
     </div>
-    <div class="lado">
-      <div class="valor">${o.valor != null ? BRL0.format(o.valor / 100) : 'Valor sigiloso'}</div>
-      <div class="prazo ${perto ? 'perto' : ''}">Propostas até ${dataBR(o.enc)}</div>
-      <div class="prazo">${(() => { const h = new Date(); h.setHours(0, 0, 0, 0); const e = new Date(o.enc); e.setHours(0, 0, 0, 0); const n = Math.round((e - h) / 864e5); return n <= 0 ? 'fecha hoje' : n === 1 ? 'fecha amanhã' : `faltam ${n} dias`; })()}</div>
+    <div class="lado-ficha">
+      <div class="valor">${brl(o.valor)}<small>${valorRot}</small></div>
+      <div class="prazo ${pcls}">${ptxt}</div>
+      <div class="quando">${fmtQuando(o)}</div>
     </div>
-    <details class="mais"><summary>Itens (${o.n_itens || 0}), documentos e links</summary>
-      ${itens ? `<table class="tab-itens"><thead><tr><th class="n">#</th><th>Descrição</th><th class="n">Qtd.</th><th class="n">Unitário máx.</th><th class="n">Total</th></tr></thead><tbody>${itens}</tbody></table>` : '<p>O PNCP não trouxe os itens.</p>'}
-      ${docs ? `<div class="docs">${docs}</div>` : ''}
-      <div class="links"><a href="${esc(o.pncp)}" target="_blank" rel="noopener">Ver no PNCP</a>${o.origem ? `<a href="${esc(o.origem)}" target="_blank" rel="noopener">Sistema de origem</a>` : ''}<span>${esc(o.edital)}${o.processo ? ' · processo ' + esc(o.processo) : ''}</span></div>
-    </details>
+    <div class="docs"><a class="bt pncp" href="${esc(o.pncp)}" target="_blank" rel="noopener"><i>PNCP</i>Página da licitação</a>${o._docsHtml}</div>
+    ${mais}
   </article>`;
 }
-
-/* mapa (mesmo desenho do Radar SP; centro na capital) */
-const NS = 'http://www.w3.org/2000/svg';
-let MAPA = null, BASE = -1, vb = null, paths = [], porMun = new Map(), cidadeSel = null;
-const mi = o => o.map_local ?? o.map;
-function aplicarVB() {
-  const svg = $('svg'); svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' '));
-  // rótulo e ponto da capital com tamanho fixo na tela, qualquer que seja o zoom
-  const k = vb[2] / (svg.getBoundingClientRect().width || 800), t = svg.querySelector('text.casa-t'), c = svg.querySelector('circle.casa');
-  if (t && c) { t.style.fontSize = (13 * k) + 'px'; t.style.strokeWidth = (3 * k) + 'px'; c.setAttribute('r', 5 * k); t.setAttribute('x', +c.getAttribute('cx') + 8 * k); t.setAttribute('y', +c.getAttribute('cy') + 4 * k); }
+function curto(t) {
+  t = String(t || "Documento").replace(/^"|"$/g, "").replace(/\.(pdf|docx|zip)(\.pdf)?$/i, "").replace(/[_]+/g, " ").trim();
+  return t.length > 38 ? t.slice(0, 36) + "…" : (t || "Documento");
 }
-function zoomEm(cx, cy, f) { const w = Math.min(MAPA.w, Math.max(20, vb[2] * f)), h = w * vb[3] / vb[2]; vb = [cx - (cx - vb[0]) * w / vb[2], cy - (cy - vb[1]) * h / vb[3], w, h]; aplicarVB(); }
-function centrarEm(i, w) { const [, , cx, cy] = MAPA.m[i]; const h = w * MAPA.vb[3] / MAPA.vb[2]; vb = [cx - w / 2, cy - h / 2, w, h]; aplicarVB(); }
-function ponto(svg, ev) { const r = svg.getBoundingClientRect(); return [vb[0] + (ev.clientX - r.left) / r.width * vb[2], vb[1] + (ev.clientY - r.top) / r.height * vb[3]]; }
-function montarMapa(raio) {
-  const svg = $('svg'); vb = MAPA.vb.slice();
-  paths = MAPA.m.map(([, d], i) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.dataset.i = i; svg.appendChild(p); return p; });
-  if (BASE >= 0) {
-    const [, , cx, cy] = MAPA.m[BASE];
-    const r = document.createElementNS(NS, 'circle'); r.setAttribute('class', 'raio'); r.setAttribute('cx', cx); r.setAttribute('cy', cy); r.setAttribute('r', raio / MAPA.km_por_unidade); svg.appendChild(r);
-    const c = document.createElementNS(NS, 'circle'); c.setAttribute('class', 'casa'); c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', 3); svg.appendChild(c);
-    const t = document.createElementNS(NS, 'text'); t.setAttribute('class', 'casa-t'); t.setAttribute('x', cx + 6); t.setAttribute('y', cy + 4); t.textContent = 'São Paulo'; svg.appendChild(t);
-    centrarEm(BASE, 2.5 * raio / MAPA.km_por_unidade);
-  } else aplicarVB();
-  $('legenda').innerHTML = `<span>Licitações por município (onde o serviço é prestado):</span><span><i class="lg1"></i>1</span><span><i class="lg2"></i>2 a 4</span><span><i class="lg3"></i>5 ou mais</span><span><i class="lg0"></i>nenhuma</span><span><i class="lgr"></i>${raio} km da capital</span>`;
-  $('info').innerHTML = '<h4>Escolha uma cidade</h4><p>Passe o mouse ou toque num município. As cores seguem os filtros.</p>';
-  let arr = null, moveu = false;
-  svg.addEventListener('wheel', ev => { ev.preventDefault(); const [x, y] = ponto(svg, ev); zoomEm(x, y, ev.deltaY > 0 ? 1.2 : 1 / 1.2); }, { passive: false });
-  svg.addEventListener('pointerdown', ev => { arr = [ev.clientX, ev.clientY, vb[0], vb[1]]; moveu = false; svg.setPointerCapture(ev.pointerId); });
-  svg.addEventListener('pointermove', ev => {
-    if (arr) { const r = svg.getBoundingClientRect(), dx = ev.clientX - arr[0], dy = ev.clientY - arr[1]; if (Math.abs(dx) + Math.abs(dy) > 4) moveu = true; if (moveu) { vb[0] = arr[2] - dx / r.width * vb[2]; vb[1] = arr[3] - dy / r.height * vb[3]; aplicarVB(); } return; }
-    const p = ev.target.closest('path'), dica = $('dica'); if (!p) { dica.hidden = true; return; }
-    const i = +p.dataset.i, n = porMun.has(i) ? porMun.get(i).length : 0, q = $('quadro').getBoundingClientRect();
-    dica.textContent = `${MAPA.m[i][0]}: ${n || 'nenhuma'}${n ? (n === 1 ? ' licitação' : ' licitações') : ''}`;
-    dica.style.left = ev.clientX - q.left + 'px'; dica.style.top = ev.clientY - q.top + 'px'; dica.hidden = false; if (n) mostrarInfo(i);
-  });
-  svg.addEventListener('pointerleave', () => { $('dica').hidden = true; });
-  svg.addEventListener('pointerup', ev => { if (!moveu) { const p = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('path'); if (p) { const i = +p.dataset.i; mostrarInfo(i); paths.forEach(x => x.classList.toggle('sel', +x.dataset.i === i)); } } arr = null; });
-  document.querySelectorAll('.zoom button').forEach(b => b.addEventListener('click', () => { const z = b.dataset.z; if (z === 'tudo') { vb = MAPA.vb.slice(); aplicarVB(); } else if (z === 'grande') centrarEm(BASE, 110); else if (z === 'raio') centrarEm(BASE, 2.5 * raio / MAPA.km_por_unidade); else zoomEm(vb[0] + vb[2] / 2, vb[1] + vb[3] / 2, z === '+' ? 1 / 1.4 : 1.4); }));
-  $('mapa').addEventListener('click', ev => { const b = ev.target.closest('[data-i]'); if (b && !b.closest('svg')) escolher(+b.dataset.i); });
+function cap(s) {
+  s = String(s || "");
+  const letras = s.replace(/[^A-Za-zÀ-ú]/g, "");
+  if (letras && letras === letras.toUpperCase()) s = s.toLowerCase().replace(/(^|[.!?]\s+)([a-zà-ú])/g, (m, p, c) => p + c.toUpperCase());
+  return s;
+}
+const qtd = (q) => { const n = num(q); return n == null ? esc(q) : n.toLocaleString("pt-BR", { maximumFractionDigits: 2 }); };
+const din = (v) => { const n = num(v); return n == null || v === "" ? "—" : "R$ " + n.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+
+function aplicar() {
+  const base = L.filter(filtros());
+  placar();
+  const lista = (cidadeSel != null ? base.filter((o) => o.map === cidadeSel) : base).sort(ORDEM[$("f-ordem").value] || ORDEM.prazo);
+  const km = +$("f-km").value;
+  $("f-km-v").textContent = "até " + km + " km";
+  const nAb = lista.filter(aberta).length, nH = lista.filter(ehHist).length;
+  $("conta").innerHTML = `${lista.length} ${lista.length === 1 ? "licitação" : "licitações"} <small>${nAb} abertas${nH ? " · " + nH + " já feitas" : ""}</small>`;
+  $("cidade-sel").hidden = cidadeSel == null;
+  if (cidadeSel != null) $("cidade-nome").textContent = MAPA.m[cidadeSel][0] + "/" + MAPA.m[cidadeSel][4];
+  $("lista").innerHTML = lista.length ? REGIOES.map(([uf, nome]) => { const g = lista.filter((o) => o.regiao === uf); return g.length ? `<h3 class="uf-tit">${nome} <small>${g.length} ${g.length === 1 ? "licitação" : "licitações"} · ${g.filter(aberta).length} abertas</small></h3>` + g.map(ficha).join("") : ""; }).join("") : `<div class="vazio">Nenhuma licitação com esses filtros. Tente aumentar a distância, marcar outras regiões ou mostrar as encerradas.</div>`;
+  desenharMapa(base);
+  salvar();
+}
+
+/* mapa */
+const FAIXAS = [[1, "1"], [2, "2"], [3, "3 ou mais"]];
+let porMun = new Map();
+function marco(svg, i, cls, nome, raioKm) {
+  const [, , cx, cy] = MAPA.m[i];
+  const r = document.createElementNS(NS, "circle"); r.setAttribute("class", "raio " + cls); r.setAttribute("cx", cx); r.setAttribute("cy", cy); r.setAttribute("r", raioKm / MAPA.km_por_unidade); svg.appendChild(r);
+  const c = document.createElementNS(NS, "circle"); c.setAttribute("class", "casa " + cls); c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", 5); svg.appendChild(c);
+  const t = document.createElementNS(NS, "text"); t.setAttribute("class", "casa-t"); t.setAttribute("x", cx + 8); t.setAttribute("y", cy + 4); t.textContent = nome; svg.appendChild(t);
+}
+function montarMapa() {
+  const svg = $("svg");
+  vb = [0, 0, MAPA.w, MAPA.h]; aplicarVB();
+  paths = MAPA.m.map(([, d], i) => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.dataset.i = i; svg.appendChild(p); return p; });
+  // divisa dos estados por cima dos municípios, sem capturar o mouse
+  Object.values(MAPA.contornos || {}).forEach((d) => { const c = document.createElementNS(NS, "path"); c.setAttribute("d", d); c.setAttribute("class", "contorno"); svg.appendChild(c); });
+  CAIXAS = {}; MAPA.m.forEach(([, , cx, cy, uf]) => { const b = CAIXAS[uf] = CAIXAS[uf] || [cx, cy, cx, cy]; b[0] = Math.min(b[0], cx); b[1] = Math.min(b[1], cy); b[2] = Math.max(b[2], cx); b[3] = Math.max(b[3], cy); });
+  marco(svg, ITAPEVA, "ita", "São Paulo", 60);
+  $("legenda").innerHTML = `<span>Licitações por município:</span>` + FAIXAS.map(([, r], i) => `<span><i class="lg${i + 1}"></i>${r}</span>`).join("") + `<span><i class="lg0"></i>nenhuma</span><span><i class="lgi"></i>60 km da capital</span>`;
+  $("info").innerHTML = "<h4>Escolha uma cidade</h4><p>Passe o mouse ou toque num município. As cores seguem os filtros ao lado.</p>";
+  ligarZoom(svg);
 }
 function desenharMapa(base) {
-  if (!MAPA) return;
-  const g = new Map(); base.forEach(o => { const i = mi(o); if (i != null) { if (!g.has(i)) g.set(i, []); g.get(i).push(o); } }); porMun = g;
-  paths.forEach((p, i) => { const n = g.has(i) ? g.get(i).length : 0; p.setAttribute('class', (n ? 'b' + (n >= 5 ? 3 : n >= 2 ? 2 : 1) : '') + (i === cidadeSel ? ' sel' : '')); });
-  const kmDe = l => l[0].local ? l[0].km_local : l[0].km;
-  const top = [...g].sort((a, b) => b[1].length - a[1].length || kmDe(a[1]) - kmDe(b[1])).slice(0, 15);
-  $('ranking').innerHTML = top.length ? top.map(([i, l]) => `<li><button type="button" data-i="${i}">${esc(MAPA.m[i][0])} <small>${kmDe(l) ? kmDe(l) + ' km · ' : ''}${l.length}</small></button></li>`).join('') : '<li><small>Nenhuma com esses filtros.</small></li>';
+  const g = new Map(); base.forEach((o) => { if (o.map != null) { if (!g.has(o.map)) g.set(o.map, []); g.get(o.map).push(o); } });
+  porMun = g;
+  paths.forEach((p, i) => { const n = g.has(i) ? g.get(i).length : 0; p.setAttribute("class", (n ? "b" + Math.min(n, 3) : "") + (i === cidadeSel ? " sel" : "")); });
+  const top = [...g].sort((a, b) => a[1][0].km - b[1][0].km).slice(0, 14);
+  $("ranking").innerHTML = top.length ? top.map(([i, l]) => `<li><button type="button" data-i="${i}">${esc(MAPA.m[i][0])}/${esc(MAPA.m[i][4])} <small>${l[0].km} km da capital · ${l.length}</small></button></li>`).join("") : `<li><small>Nenhuma com esses filtros.</small></li>`;
+  if (cidadeSel != null) mostrarInfo(cidadeSel);
 }
-function mostrarInfo(i) {
-  const l = porMun.get(i) || [], nome = esc(MAPA.m[i][0]) + '/SP';
-  if (!l.length) { $('info').innerHTML = `<h4>${nome}</h4><p>Nenhuma licitação com esses filtros.</p>`; return; }
-  const soma = l.reduce((s, o) => s + (o.valor || 0), 0) / 100, segs = [...new Set(l.map(o => o.seg))];
-  const km = l[0].local ? l[0].km_local : l[0].km;
-  $('info').innerHTML = `<h4>${nome}</h4><p><b>${l.length}</b> ${l.length === 1 ? 'licitação' : 'licitações'}</p><p>Valor somado: <b>${BRL0.format(soma)}</b></p>${km ? `<p>Da capital: <b>≈ ${km} km</b></p>` : ''}<p>${esc(segs.join(', '))}</p><button type="button" class="ir" data-i="${i}">Ver na lista</button>`;
+function textoInfo(i) {
+  const l = porMun.get(i) || [];
+  const nome = esc(MAPA.m[i][0]) + "/" + esc(MAPA.m[i][4]);
+  if (!l.length) return `<h4>${nome}</h4><p>Nenhuma licitação com esses filtros.</p>`;
+  const soma = l.reduce((s, o) => s + (o.valor || 0), 0);
+  return `<h4>${nome}</h4><p><b>${l.length}</b> ${l.length === 1 ? "licitação" : "licitações"}</p><p>Valor somado: <b>${soma ? brl(soma) : "sigiloso"}</b></p><p>Da capital: <b>≈ ${l[0].km} km</b></p><button type="button" class="ir" data-i="${i}">Ver na lista</button>`;
 }
-function escolher(i) { cidadeSel = i; trocarVista('lista'); desenhar(); }
-function trocarVista(v) { $('v-lista').setAttribute('aria-pressed', v === 'lista'); $('v-mapa').setAttribute('aria-pressed', v === 'mapa'); $('lista').hidden = v !== 'lista'; $('mapa').hidden = v !== 'mapa'; if (v === 'mapa' && MAPA) aplicarVB(); }
-$('v-lista').addEventListener('click', () => trocarVista('lista'));
-$('v-mapa').addEventListener('click', () => trocarVista('mapa'));
-$('cidade-x').addEventListener('click', () => { cidadeSel = null; desenhar(); });
+function mostrarInfo(i) { $("info").innerHTML = textoInfo(i); }
+function escolher(i) { cidadeSel = i; trocarVista("lista"); aplicar(); }
+function aplicarVB() { $("svg").setAttribute("viewBox", vb.map((v) => v.toFixed(1)).join(" ")); }
+function zoomEm(cx, cy, f) { const w = Math.min(MAPA.w, Math.max(40, vb[2] * f)), h = w * MAPA.h / MAPA.w; vb = [cx - (cx - vb[0]) * w / vb[2], cy - (cy - vb[1]) * h / vb[3], w, h]; aplicarVB(); }
+function centrarEm(i, w) { const [, , cx, cy] = MAPA.m[i]; const h = w * MAPA.h / MAPA.w; vb = [cx - w / 2, cy - h / 2, w, h]; aplicarVB(); }
+function ponto(svg, ev) { const r = svg.getBoundingClientRect(); return [vb[0] + (ev.clientX - r.left) / r.width * vb[2], vb[1] + (ev.clientY - r.top) / r.height * vb[3]]; }
+function ligarZoom(svg) {
+  let arr = null, moveu = false;
+  svg.addEventListener("wheel", (ev) => { ev.preventDefault(); const [x, y] = ponto(svg, ev); zoomEm(x, y, ev.deltaY > 0 ? 1.2 : 1 / 1.2); }, { passive: false });
+  svg.addEventListener("pointerdown", (ev) => { arr = [ev.clientX, ev.clientY, vb[0], vb[1]]; moveu = false; svg.setPointerCapture(ev.pointerId); });
+  svg.addEventListener("pointermove", (ev) => {
+    if (arr) {
+      const r = svg.getBoundingClientRect(), dx = ev.clientX - arr[0], dy = ev.clientY - arr[1];
+      if (Math.abs(dx) + Math.abs(dy) > 4) { moveu = true; svg.classList.add("arrastando"); }
+      if (moveu) { vb[0] = arr[2] - dx / r.width * vb[2]; vb[1] = arr[3] - dy / r.height * vb[3]; aplicarVB(); }
+      return;
+    }
+    const p = ev.target.closest("path"), dica = $("dica");
+    if (!p) { dica.hidden = true; return; }
+    const i = +p.dataset.i, n = porMun.has(i) ? porMun.get(i).length : 0, q = $("quadro").getBoundingClientRect();
+    dica.textContent = `${MAPA.m[i][0]}/${MAPA.m[i][4]}: ${n || "nenhuma"}${n ? (n === 1 ? " licitação" : " licitações") : ""}`;
+    dica.style.left = ev.clientX - q.left + "px"; dica.style.top = ev.clientY - q.top + "px"; dica.hidden = false;
+    if (n) mostrarInfo(i);
+  });
+  svg.addEventListener("pointerleave", () => { $("dica").hidden = true; });
+  svg.addEventListener("pointerup", (ev) => {
+    svg.classList.remove("arrastando");
+    if (!moveu) { const p = document.elementFromPoint(ev.clientX, ev.clientY)?.closest("path"); if (p) { const i = +p.dataset.i; mostrarInfo(i); paths.forEach((x) => x.classList.toggle("sel", +x.dataset.i === i)); } }
+    arr = null;
+  });
+  document.querySelectorAll(".zoom button").forEach((b) => b.addEventListener("click", () => {
+    const z = b.dataset.z;
+    if (z === "tudo") { vb = [0, 0, MAPA.w, MAPA.h]; aplicarVB(); }
+    else if (z === "itapeva") centrarEm(ITAPEVA, 420);
+    else if (CAIXAS[z]) { const [x0, y0, x1, y1] = CAIXAS[z], m = 25, w = Math.max(x1 - x0, (y1 - y0) * MAPA.w / MAPA.h) + 2 * m, h = w * MAPA.h / MAPA.w; vb = [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h]; aplicarVB(); }
+    else zoomEm(vb[0] + vb[2] / 2, vb[1] + vb[3] / 2, z === "+" ? 1 / 1.4 : 1.4);
+  }));
+}
+function trocarVista(v) {
+  $("v-lista").setAttribute("aria-pressed", v === "lista"); $("v-mapa").setAttribute("aria-pressed", v === "mapa");
+  $("lista").hidden = v !== "lista"; $("mapa").hidden = v !== "mapa";
+}
 
-function desenhar() {
-  const base = filtrar(), ord = $('ordem').value;
-  const f = cidadeSel != null ? base.filter(o => mi(o) === cidadeSel) : base.slice();
-  $('cidade-sel').hidden = cidadeSel == null; if (cidadeSel != null && MAPA) $('cidade-nome').textContent = MAPA.m[cidadeSel][0] + '/SP';
-  desenharMapa(base);
-  f.sort(ord === 'valor' ? (a, b) => (b.valor ?? -1) - (a.valor ?? -1) : ord === 'km' ? (a, b) => a.km - b.km || a.enc.localeCompare(b.enc) : (a, b) => a.enc.localeCompare(b.enc));
-  const soma = f.reduce((s, o) => s + (o.valor || 0), 0) / 100;
-  const semana = f.filter(o => dias(o.enc) <= 7).length;
-  const vig = f.filter(o => o.seg === 'Vigilância patrimonial').length;
-  $('placar').innerHTML = `<div class="num"><span>Na seleção</span><b>${f.length}</b><small>de ${DADOS.length} no radar</small></div>
-    <div class="num"><span>Valor estimado</span><b>${BRL0.format(soma)}</b><small>soma dos valores divulgados</small></div>
-    <div class="num"><span>Fecham em 7 dias</span><b>${semana}</b><small>prazo de proposta</small></div>
-    <div class="num"><span>Vigilância</span><b>${vig}</b><small>patrimonial, armada ou desarmada</small></div>`;
-  $('conta').innerHTML = `${f.length} licitações <small>abertas</small>`;
-  $('lista').innerHTML = f.length ? f.map(ficha).join('') : '<div class="vazio">Nenhuma licitação com esses filtros.</div>';
-}
+/* memória do filtro só neste navegador */
+const IDS = ["f-busca", "f-km", "f-vmin", "f-vmax", "f-abertas", "f-hist", "f-ordem"];
+function salvar() { try { localStorage.setItem("seguranca-filtros-v1", JSON.stringify(Object.fromEntries(IDS.map((id) => [id, $(id).type === "checkbox" ? $(id).checked : $(id).value])))); } catch (e) {} }
+function restaurar() { try { const s = JSON.parse(localStorage.getItem("seguranca-filtros-v1") || "{}"); IDS.forEach((id) => { if (id in s) { if ($(id).type === "checkbox") $(id).checked = s[id]; else $(id).value = s[id]; } }); } catch (e) {} }
 
-Promise.all([fetch('licitacoes.json?t=' + Date.now()).then(r => r.json()), fetch('mapa_sp.json').then(r => r.json()).catch(() => null)]).then(([j, mp]) => {
-  if (mp) { MAPA = mp; BASE = MAPA.m.findIndex(x => x[5] === '3550308'); montarMapa(j.raio_km || 100); } else $('v-mapa').hidden = true;
-  DADOS = j.licitacoes.map(o => ({ ...o, _txt: norm([o.mun, o.orgao, o.unidade, o.objeto, o.seg, (o.itens || []).map(i => i.d).join(' ')].join(' ')) }));
-  gerado = j.gerado_em;
-  $('rodape').textContent = `Dados do PNCP de ${new Date(j.gerado_em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}. Só licitações com prazo de proposta aberto; o valor é o estimado pelo órgão (pode ser sigiloso). Confira sempre o edital no PNCP.`;
-  montarFiltros(j.segmentos);
-  desenhar();
-}).catch(() => { $('lista').innerHTML = '<div class="vazio">Não consegui ler os dados (licitacoes.json).</div>'; });
+document.addEventListener("input", (ev) => { if (ev.target.closest(".filtros") || ev.target.id === "f-ordem") aplicar(); });
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-i]");
+  if (b && (b.classList.contains("ir") || b.closest(".ranking"))) escolher(+b.dataset.i);
+});
+$("v-lista").addEventListener("click", () => trocarVista("lista"));
+$("v-mapa").addEventListener("click", () => trocarVista("mapa"));
+$("cidade-x").addEventListener("click", () => { cidadeSel = null; aplicar(); });
+$("limpar").addEventListener("click", () => {
+  $("f-busca").value = ""; $("f-km").value = 700; $("f-vmin").value = ""; $("f-vmax").value = ""; $("f-abertas").checked = true; $("f-hist").checked = false;
+  document.querySelectorAll(".chips input").forEach((i) => { i.checked = true; }); cidadeSel = null; aplicar();
+});
+if (matchMedia("(max-width: 860px)").matches) $("painel").open = false;
+carregar();
 </script>
+
 </body>
 </html>
